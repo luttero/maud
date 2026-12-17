@@ -43,6 +43,11 @@ from the older one.
 
 Maud Version notes:
 
+(18/12/2026):   3.1. The "ID13" release.
+                > 10 Tb of fiber diffraction images in 3 days, we need serious
+                automatization.
+                Migrating ImageJ to version 2. Added support for hdf5.
+
 (04/11/2026):   3.09. The "Reckoning" release.
                 Simple bug correction release. Fixed some bugs in the 2D
                 plots routines and one affecting normalization of intensities

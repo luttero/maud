@@ -63,11 +63,11 @@ pixel h: 1.52941501976285
 */
 
 	public void run(final String string) {
-		if (string.equals("about"))
+		if ("about".equals(string))
 			showAbout();
 		else {
 			OpenDialog opendialog
-					= new OpenDialog("Open D19 image ASCII", null);
+					= new OpenDialog("Open D19 image ASCII", string);
 			String string_1_ = opendialog.getDirectory();
 			String string_2_ = opendialog.getFileName();
 			if (string_2_ != null) {

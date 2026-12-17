@@ -77,11 +77,11 @@ public class XFELImagesManipulator implements PlugIn {
 	double pixelSize = MaudPreferences.getDouble("SISImage.pixelSize", 0.0703125);
 
 	public void run(final String string) {
-		if (string.equals("about"))
+		if ("about".equals(string))
 			showAbout();
 		else {
 			OpenDialog opendialog
-					= new OpenDialog("Open SIS image", null);
+					= new OpenDialog("Open SIS image", string);
 			String string_1_ = opendialog.getDirectory();
 			String string_2_ = opendialog.getFileName();
 			if (string_2_ != null) {

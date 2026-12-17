@@ -19,7 +19,7 @@ import java.awt.event.ActionEvent;
  *      ventricle are roughly doughnut shaped.
  */
 
-public class OvalSpectraSelection implements PlugInFilter {
+public class OvalSpectraSelection implements MaudImageFilter {
   protected ImagePlus imp;
 //  Roi usableArea = null;
   //  protected double width, height;
@@ -73,20 +73,17 @@ public class OvalSpectraSelection implements PlugInFilter {
   }
 
   public void run(ImageProcessor ip) {
-//    checkExistingRoi();
-    (new Thread() {
-      public void run() {
-        double radius = MaudPreferences.getDouble("camera.defaultRadius", 194.71964);
+    new Thread(() -> runForCommand(ip), "MAUD spectrum integration").start();
+  }
 
-	      Roi usableRoi = imp.getRoi();
-        LaueOvalRoi roi = new LaueOvalRoi(imp, radius);
-//        roi.usableRoi = usableArea;
-        imp.setRoi(roi);
-        if (getParameters((LaueOvalRoi) imp.getRoi()))
-//		OvalSpectraPlot p = new OvalSpectraPlot(imp, radius);
-          new SpectraProfilePlot(imp, false).createWindow(imp, usableRoi);
-      }
-    }).start();
+  @Override
+  public void runForCommand(ImageProcessor ip) {
+    double radius = MaudPreferences.getDouble("camera.defaultRadius", 194.71964);
+    Roi usableRoi = imp.getRoi();
+    LaueOvalRoi roi = new LaueOvalRoi(imp, radius);
+    imp.setRoi(roi);
+    if (getParameters((LaueOvalRoi) imp.getRoi()))
+      new SpectraProfilePlot(imp, false).createWindow(imp, usableRoi);
   }
 
 /*  public void checkExistingRoi() {

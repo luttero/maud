@@ -109,11 +109,11 @@ public class BrukerImageReader implements PlugIn {
 
 
   public void run(final String string) {
-    if (string.equals("about"))
+    if ("about".equals(string))
       showAbout();
     else {
       OpenDialog opendialog
-          = new OpenDialog("Open Bruker image", null);
+          = new OpenDialog("Open Bruker image", string);
       String string_1_ = opendialog.getDirectory();
       String string_2_ = opendialog.getFileName();
       if (string_2_ != null) {

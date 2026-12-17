@@ -88,7 +88,7 @@ public class EdfRead implements PlugIn {
     StringTokenizer st;
 
     // Show about box if called from ij.properties
-	  if (arg.equals("about"))
+	  if ("about".equals(arg))
     {
 		  showAbout();
 		  return;

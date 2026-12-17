@@ -4,17 +4,19 @@ import java.awt.*;
 import java.awt.event.*;
 import java.io.*;
 import java.awt.datatransfer.*;
+import java.awt.image.BufferedImage;
 
 import ij.*;
 import ij.process.*;
 import ij.util.*;
+import ij.text.TextWindow;
 import it.unitn.ing.rista.util.*;
 import it.unitn.ing.rista.diffr.*;
 import it.unitn.ing.rista.awt.Utility;
 
 
 /** This class is an extended ImageWindow that displays plots. */
-public class PlotWindow extends ImageWindow implements ActionListener, ClipboardOwner {
+public class MaudPlotWindow extends ImageWindow implements ActionListener, ClipboardOwner {
 
   public static final int CIRCLE = 0;
 
@@ -46,9 +48,9 @@ public class PlotWindow extends ImageWindow implements ActionListener, Clipboard
   private Graphics g;
   TextField minT = null, maxT = null;
 
-  public PlotWindow(String title, String xLabel, String yLabel, float[] xValues, float[] yValues) {
+  public MaudPlotWindow(String title, String xLabel, String yLabel, float[] xValues, float[] yValues) {
     super(new ImagePlus(title,
-            GUI.createBlankImage(WIDTH + LEFT_MARGIN + RIGHT_MARGIN, HEIGHT + TOP_MARGIN + BOTTOM_MARGIN)));
+            createBlankImage(WIDTH + LEFT_MARGIN + RIGHT_MARGIN, HEIGHT + TOP_MARGIN + BOTTOM_MARGIN)));
     this.xLabel = xLabel;
     this.yLabel = yLabel;
     this.xValues = xValues;
@@ -61,6 +63,18 @@ public class PlotWindow extends ImageWindow implements ActionListener, Clipboard
     yMax = a[1];
     fixedYScale = false;
     nPoints = xValues.length;
+  }
+
+  private static BufferedImage createBlankImage(int width, int height) {
+    BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+    Graphics2D graphics = image.createGraphics();
+    try {
+      graphics.setColor(Color.white);
+      graphics.fillRect(0, 0, width, height);
+    } finally {
+      graphics.dispose();
+    }
+    return image;
   }
 
   public void setLimits(double xMin, double xMax, double yMin, double yMax) {
@@ -244,10 +258,11 @@ public class PlotWindow extends ImageWindow implements ActionListener, Clipboard
   }
 
   void showList() {
-    IJ.setColumnHeadings("X\tY");
+    StringBuilder rows = new StringBuilder();
     for (int i = 0; i < nPoints; i++) {
-      IJ.write(d2s(xValues[i]) + "\t" + d2s(yValues[i]));
+      rows.append(d2s(xValues[i])).append('\t').append(d2s(yValues[i])).append('\n');
     }
+    new TextWindow("Plot Values", "X\tY", rows.toString(), 400, 300);
   }
 
   String saveAsText() {

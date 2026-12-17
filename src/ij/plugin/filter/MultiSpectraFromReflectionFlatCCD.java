@@ -71,18 +71,17 @@ public class MultiSpectraFromReflectionFlatCCD extends OvalSpectraSelection {
   }
 
   public void run(ImageProcessor ip) {
-//    checkExistingRoi();
-    (new Thread() {
-      public void run() {
-        double Dd = AreaImage.getData().getInstrument().getAngularCalibration().getRadius();
-        FlatCCDReflectionSquareRoi roi = new FlatCCDReflectionSquareRoi(imp, Dd);
-	      Roi usableRoi = imp.getRoi();
-        imp.setRoi(roi);
-        if (getParameters((FlatCCDReflectionSquareRoi) imp.getRoi()))
-//		OvalSpectraPlot p = new OvalSpectraPlot(imp, radius);
-          new SpectraProfilePlot(imp, false).createWindow(imp, usableRoi);
-      }
-    }).start();
+    new Thread(() -> runForCommand(ip), "MAUD spectrum integration").start();
+  }
+
+  @Override
+  public void runForCommand(ImageProcessor ip) {
+    double Dd = AreaImage.getData().getInstrument().getAngularCalibration().getRadius();
+    FlatCCDReflectionSquareRoi roi = new FlatCCDReflectionSquareRoi(imp, Dd);
+    Roi usableRoi = imp.getRoi();
+    imp.setRoi(roi);
+    if (getParameters((FlatCCDReflectionSquareRoi) imp.getRoi()))
+      new SpectraProfilePlot(imp, false).createWindow(imp, usableRoi);
   }
 
   boolean getParameters(FlatCCDReflectionSquareRoi roi) {

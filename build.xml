@@ -20,7 +20,7 @@
     <property name="myself" value="myself"/>
     <property name="bundle.icon" value="maud.icns"/>
     <property name="icon" value="src/images/${bundle.icon}"/>
-    <property name="maud_version" value="3.09"/>
+    <property name="maud_version" value="3.1"/>
     <property name="application_OSX.title" value="Maud.app"/>
     <property name="app_osx_295" location="${user.home}/Projects/maud/osx_295"/>
     <property name="app_osx_intel" location="${inst}/Maud_macosx_x64_ojdk"/>
@@ -139,6 +139,7 @@
             <exclude name="gov/lanl/epsc4/*.java"/>
             <exclude name="org/diffax/ExampleBetaCeRefinement.java"/>
             <exclude name="org/diffax/Diffax.java"/>
+            <compilerarg value="-proc:full"/>
             <classpath>
                 <pathelement location="libs/current/jogl.all.jar"/>
                 <pathelement location="libs/current/EsquiClient.jar"/>
@@ -150,7 +151,7 @@
                 <!--pathelement location="libs/current/jmol.jar"/-->
                 <pathelement location="libs/current/jnlp.jar"/>
                 <pathelement location="libs/current/jgl.jar"/>
-                <pathelement location="libs/current/ij.jar"/>
+                <fileset dir="${basedir}/libs/imagej2" includes="*.jar"/>
                 <pathelement location="libs/current/jspline.jar"/>
                 <pathelement location="libs/current/colt.jar"/>
                 <pathelement location="libs/current/JSci.jar"/>
@@ -261,6 +262,7 @@
             <exclude name="gov/noaa/pmel/sgt/demo/**"/>
             <exclude name="org/diffax/ExampleBetaCeRefinement.java"/>
             <exclude name="org/diffax/Diffax.java"/>
+            <compilerarg value="-proc:full"/>
             <classpath>
                 <pathelement location="libs/current/jogl.all.jar"/>
                 <pathelement location="libs/current/EsquiClient.jar"/>
@@ -272,7 +274,7 @@
                 <pathelement location="libs/current/jmol.jar"/>
                 <pathelement location="libs/current/jnlp.jar"/>
                 <pathelement location="libs/current/jgl.jar"/>
-                <pathelement location="libs/current/ij.jar"/>
+                <fileset dir="${basedir}/libs/imagej2" includes="*.jar"/>
                 <pathelement location="libs/current/jspline.jar"/>
                 <pathelement location="libs/current/colt.jar"/>
                 <pathelement location="libs/current/JSci.jar"/>
@@ -315,7 +317,7 @@
         <delete dir="${build_ant}/it/unitn/ing/jsginfo" />
         <delete dir="${build_ant}/HTTPClient"/-->
         <copy file="${buildnumber}/Maud_full_build.number" todir="${build_ant}"/>
-        <copy file="${src}/ij/IJ_Props.txt" todir="${build_ant}"/>
+
         <mkdir dir="${build_ant}/files"/>
         <!--copy file="${src}/files/classnames.ins" todir="${build_ant}/files" /-->
         <copy file="${src}/files/atominfo.cif" todir="${build_ant}/files"/>
@@ -647,6 +649,7 @@
             <exclude name="com/deadmoo/xgridagent/**"/>
             <exclude name="org/diffax/Diffax.java"/>
             <exclude name="org/diffax/ExampleBetaCeRefinement.java"/>
+            <compilerarg value="-proc:full"/>
             <classpath>
                 <pathelement location="libs/current/jogl.all.jar"/>
                 <pathelement location="libs/current/EsquiClient.jar"/>
@@ -658,7 +661,7 @@
                 <pathelement location="libs/current/jmol.jar"/>
                 <pathelement location="libs/current/jnlp.jar"/>
                 <pathelement location="libs/current/jgl.jar"/>
-                <pathelement location="libs/current/ij.jar"/>
+                <fileset dir="${basedir}/libs/imagej2" includes="*.jar"/>
                 <pathelement location="libs/current/colt.jar"/>
                 <pathelement location="libs/current/JSci.jar"/>
                 <pathelement location="${build}/jspline.jar"/>
@@ -729,7 +732,7 @@
             <fileset dir="${libs}">
                 <!--include name="twain.jar"/-->
                 <include name="JSci.jar"/>
-                <include name="ij.jar"/>
+
                 <!--include name="Jsgt.jar"/-->
                 <include name="jspline.jar"/>
                 <!--include name="others.jar"/-->
@@ -1096,6 +1099,7 @@
             <exclude name="files/**"/>
             <exclude name="hypernex/**"/>
             <exclude name="nova/**"/>
+            <compilerarg value="-proc:full"/>
             <classpath>
                 <pathelement location="libs/current/jogl.all.jar"/>
                 <pathelement location="libs/current/EsquiClient.jar"/>
@@ -1107,7 +1111,7 @@
                 <pathelement location="libs/current/jmol.jar"/>
                 <pathelement location="libs/current/jnlp.jar"/>
                 <pathelement location="libs/current/jgl.jar"/>
-                <pathelement location="libs/current/ij.jar"/>
+                <fileset dir="${basedir}/libs/imagej2" includes="*.jar"/>
                 <pathelement location="libs/current/colt.jar"/>
                 <pathelement location="libs/current/JSci.jar"/>
                 <pathelement location="libs/current/jspline.jar"/>
@@ -1598,7 +1602,7 @@
   
 
   <target name="build_ImageJ" depends="compile_ImageJ" description="Build ImageJ.jar.">
-     <copy file="${src}/ij/IJ_Props.txt" todir="${build_ant}" />
+
     <copy file="ImageJ/images/microscope.gif" tofile="${build_ant}/microscope.gif" />
     <copy file="ImageJ/images/about.jpg" tofile="${build_ant}/about.jpg" />
     <copy file="${buildnumber}/ImageJ_build.number" todir="${build_ant}" />
@@ -1806,7 +1810,7 @@
         <mkdir dir="${build_ant}/files"/>
         <mkdir dir="${build_ant}/ij"/>
         <copy file="${buildnumber}/Files_build.number" todir="${build_ant}/files"/>
-        <copy file="${src}/ij/IJ_Props.txt" todir="${build_ant}"/>
+
         <copy todir="${build_ant}/files">
             <fileset dir="${src}/files"/>
         </copy>
@@ -2034,8 +2038,230 @@
             <!--classpath file="libs/current/xgridagent.jar"/>
             <classpath file="libs/current/xgridlib.jar"/-->
             <classpath file="libs/current/xraylib.jar"/>
-            <classpath file="libs/current/commons-math.jar"/>
+            <!--classpath file="libs/current/commons-math.jar"/-->
             <classpath file="libs/current/JTransforms-3.1-with-dependencies.jar"/>
+            <classpath file="libs/imagej2/adapter-rxjava2-2.9.0.jar"/>
+            <classpath file="libs/imagej2/groovy-xml-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jnr-constants-0.9.12.jar"/>
+            <classpath file="libs/imagej2/renjin-core-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/annotations-13.0.jar"/>
+            <classpath file="libs/imagej2/gson-2.8.6.jar"/>
+            <classpath file="libs/imagej2/jnr-enxio-0.16.jar"/>
+            <classpath file="libs/imagej2/renjin-gnur-runtime-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/ant-1.9.7.jar"/>
+            <classpath file="libs/imagej2/guava-21.0.jar"/>
+            <classpath file="libs/imagej2/jnr-ffi-2.1.10.jar"/>
+            <classpath file="libs/imagej2/renjin-script-engine-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/ant-launcher-1.9.7.jar"/>
+            <classpath file="libs/imagej2/httpclient-4.5.13.jar"/>
+            <classpath file="libs/imagej2/jnr-netdb-1.1.6.jar"/>
+            <classpath file="libs/imagej2/retrofit-2.9.0.jar"/>
+            <classpath file="libs/imagej2/antlr-3.5.2.jar"/>
+            <classpath file="libs/imagej2/httpcore-4.4.14.jar"/>
+            <classpath file="libs/imagej2/jnr-posix-3.0.50.jar"/>
+            <classpath file="libs/imagej2/rhino-1.7.14.jar"/>
+            <classpath file="libs/imagej2/antlr-runtime-3.5.3.jar"/>
+            <classpath file="libs/imagej2/icu4j-59.1.jar"/>
+            <classpath file="libs/imagej2/jnr-unixsocket-0.17.jar"/>
+            <classpath file="libs/imagej2/rsyntaxtextarea-3.6.0.jar"/>
+            <classpath file="libs/imagej2/api-0.14.0.jar"/>
+            <classpath file="libs/imagej2/ij-1.54p.jar"/>
+            <classpath file="libs/imagej2/jnr-x86asm-1.0.2.jar"/>
+            <classpath file="libs/imagej2/rxjava-2.0.0.jar"/>
+            <classpath file="libs/imagej2/app-launcher-2.0.0.jar"/>
+            <classpath file="libs/imagej2/ij1-patcher-2.0.0.jar"/>
+            <classpath file="libs/imagej2/joda-time-2.8.2.jar"/>
+            <classpath file="libs/imagej2/scala-asm-9.4.0-scala-1.jar"/>
+            <classpath file="libs/imagej2/asm-7.1.jar"/>
+            <classpath file="libs/imagej2/imagej-2.17.0.jar"/>
+            <classpath file="libs/imagej2/joml-1.10.5.jar"/>
+            <classpath file="libs/imagej2/scala-library-2.12.8.jar"/>
+            <classpath file="libs/imagej2/asm-analysis-7.1.jar"/>
+            <classpath file="libs/imagej2/imagej-common-2.1.1.jar"/>
+            <classpath file="libs/imagej2/joni-2.1.15.jar"/>
+            <classpath file="libs/imagej2/scala3-compiler_3-3.3.0.jar"/>
+            <classpath file="libs/imagej2/asm-commons-7.1.jar"/>
+            <classpath file="libs/imagej2/imagej-deprecated-0.2.0.jar"/>
+            <classpath file="libs/imagej2/jply-0.2.0.jar"/>
+            <classpath file="libs/imagej2/scala3-interfaces-3.3.0.jar"/>
+            <classpath file="libs/imagej2/asm-tree-7.1.jar"/>
+            <classpath file="libs/imagej2/imagej-legacy-2.0.3.jar"/>
+            <classpath file="libs/imagej2/jruby-core-9.1.17.0.jar"/>
+            <classpath file="libs/imagej2/scala3-library_3-3.3.0.jar"/>
+            <classpath file="libs/imagej2/asm-util-7.1.jar"/>
+            <classpath file="libs/imagej2/imagej-mesh-0.8.1.jar"/>
+            <classpath file="libs/imagej2/jruby-stdlib-9.1.17.0.jar"/>
+            <classpath file="libs/imagej2/scifio-0.46.0.jar"/>
+            <classpath file="libs/imagej2/autocomplete-3.3.2.jar"/>
+            <classpath file="libs/imagej2/imagej-mesh-io-0.1.2.jar"/>
+            <classpath file="libs/imagej2/jsch-0.1.49.jar"/>
+            <classpath file="libs/imagej2/scifio-jai-imageio-1.1.1.jar"/>
+            <classpath file="libs/imagej2/base64-2.3.8.jar"/>
+            <classpath file="libs/imagej2/imagej-notebook-0.7.1.jar"/>
+            <classpath file="libs/imagej2/jsr166y-1.7.0.jar"/>
+            <classpath file="libs/imagej2/scifio-labeling-0.3.1.jar"/>
+            <classpath file="libs/imagej2/batch-processor-0.3.0.jar"/>
+            <classpath file="libs/imagej2/imagej-ops-2.2.0.jar"/>
+            <classpath file="libs/imagej2/jtransforms-2.4.jar"/>
+            <classpath file="libs/imagej2/scijava-common-2.99.2.jar"/>
+            <classpath file="libs/imagej2/bcpkix-jdk15on-1.62.jar"/>
+            <classpath file="libs/imagej2/imagej-plugins-batch-0.1.1.jar"/>
+            <classpath file="libs/imagej2/jung-api-2.0.1.jar"/>
+            <classpath file="libs/imagej2/scijava-io-http-0.3.0.jar"/>
+            <classpath file="libs/imagej2/bcprov-jdk15on-1.62.jar"/>
+            <classpath file="libs/imagej2/imagej-plugins-commands-1.0.0.jar"/>
+            <classpath file="libs/imagej2/jung-graph-impl-2.0.1.jar"/>
+            <classpath file="libs/imagej2/scijava-optional-1.0.1.jar"/>
+            <classpath file="libs/imagej2/blas-0.8.jar"/>
+            <classpath file="libs/imagej2/imagej-plugins-tools-0.3.1.jar"/>
+            <classpath file="libs/imagej2/jython-slim-2.7.2.jar"/>
+            <classpath file="libs/imagej2/scijava-plot-0.2.0.jar"/>
+            <classpath file="libs/imagej2/bsh-2.1.1.jar"/>
+            <classpath file="libs/imagej2/imagej-plugins-uploader-ssh-0.3.2.jar"/>
+            <classpath file="libs/imagej2/jzlib-1.1.3.jar"/>
+            <classpath file="libs/imagej2/scijava-plugins-commands-0.2.5.jar"/>
+            <classpath file="libs/imagej2/bytelist-1.0.15.jar"/>
+            <classpath file="libs/imagej2/imagej-plugins-uploader-webdav-0.3.3.jar"/>
+            <classpath file="libs/imagej2/kotlin-stdlib-1.3.71.jar"/>
+            <classpath file="libs/imagej2/scijava-plugins-platforms-0.3.1.jar"/>
+            <classpath file="libs/imagej2/caffeine-2.9.3.jar"/>
+            <classpath file="libs/imagej2/imagej-scripting-1.0.0.jar"/>
+            <classpath file="libs/imagej2/kotlin-stdlib-common-1.3.70.jar"/>
+            <classpath file="libs/imagej2/scijava-plugins-text-markdown-0.1.3.jar"/>
+            <classpath file="libs/imagej2/checker-qual-3.19.0.jar"/>
+            <classpath file="libs/imagej2/imagej-ui-awt-0.3.1.jar"/>
+            <classpath file="libs/imagej2/languagesupport-3.3.0.jar"/>
+            <classpath file="libs/imagej2/scijava-plugins-text-plain-0.1.4.jar"/>
+            <classpath file="libs/imagej2/classgraph-4.8.162.jar"/>
+            <classpath file="libs/imagej2/imagej-ui-swing-1.2.2.jar"/>
+            <classpath file="libs/imagej2/lapack-0.8.jar"/>
+            <classpath file="libs/imagej2/scijava-search-3.0.0.jar"/>
+            <classpath file="libs/imagej2/client-0.14.0.jar"/>
+            <classpath file="libs/imagej2/imagej-updater-2.0.1.jar"/>
+            <classpath file="libs/imagej2/markdownj-0.3.0-1.0.2b4.jar"/>
+            <classpath file="libs/imagej2/scijava-table-1.0.2.jar"/>
+            <classpath file="libs/imagej2/clojure-1.8.0.jar"/>
+            <classpath file="libs/imagej2/imglib2-7.1.5.jar"/>
+            <classpath file="libs/imagej2/maven-scm-api-1.4.jar"/>
+            <classpath file="libs/imagej2/scijava-ui-awt-0.1.7.jar"/>
+            <classpath file="libs/imagej2/codemodel-2.6.jar"/>
+            <classpath file="libs/imagej2/imglib2-algorithm-0.15.3.jar"/>
+            <classpath file="libs/imagej2/maven-scm-provider-svn-commons-1.4.jar"/>
+            <classpath file="libs/imagej2/scijava-ui-swing-1.0.3.jar"/>
+            <classpath file="libs/imagej2/collections-generic-4.01.jar"/>
+            <classpath file="libs/imagej2/imglib2-algorithm-fft-0.2.1.jar"/>
+            <classpath file="libs/imagej2/maven-scm-provider-svnexe-1.4.jar"/>
+            <classpath file="libs/imagej2/script-editor-1.1.1.jar"/>
+            <classpath file="libs/imagej2/commons-codec-1.11.jar"/>
+            <classpath file="libs/imagej2/imglib2-cache-1.0.0-beta-17.jar"/>
+            <classpath file="libs/imagej2/mbknor-jackson-jsonschema_2.12-1.0.34.jar"/>
+            <classpath file="libs/imagej2/script-editor-jython-1.1.0.jar"/>
+            <classpath file="libs/imagej2/commons-compress-1.19.jar"/>
+            <classpath file="libs/imagej2/imglib2-ij-2.0.3.jar"/>
+            <classpath file="libs/imagej2/methods-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/script-editor-scala-0.2.1.jar"/>
+            <classpath file="libs/imagej2/commons-io-2.6.jar"/>
+            <classpath file="libs/imagej2/imglib2-realtransform-4.0.3.jar"/>
+            <classpath file="libs/imagej2/miglayout-core-5.3.jar"/>
+            <classpath file="libs/imagej2/scripting-beanshell-1.0.0.jar"/>
+            <classpath file="libs/imagej2/commons-lang3-3.12.0.jar"/>
+            <classpath file="libs/imagej2/imglib2-roi-0.15.2.jar"/>
+            <classpath file="libs/imagej2/miglayout-swing-5.3.jar"/>
+            <classpath file="libs/imagej2/scripting-clojure-0.1.6.jar"/>
+            <classpath file="libs/imagej2/commons-logging-1.2.jar"/>
+            <classpath file="libs/imagej2/invokebinder-1.10.jar"/>
+            <classpath file="libs/imagej2/mines-jtk-20151125.jar"/>
+            <classpath file="libs/imagej2/scripting-groovy-1.0.0.jar"/>
+            <classpath file="libs/imagej2/commons-math-2.2.jar"/>
+            <classpath file="libs/imagej2/ivy-2.5.1.jar"/>
+            <classpath file="libs/imagej2/minimaven-2.2.0.jar"/>
+            <classpath file="libs/imagej2/scripting-java-0.4.1.jar"/>
+            <classpath file="libs/imagej2/commons-math3-3.6.1.jar"/>
+            <classpath file="libs/imagej2/jackrabbit-webdav-2.21.7.jar"/>
+            <classpath file="libs/imagej2/modulator-1.0.jar"/>
+            <classpath file="libs/imagej2/scripting-javascript-1.0.0.jar"/>
+            <classpath file="libs/imagej2/commons-text-1.6.jar"/>
+            <classpath file="libs/imagej2/jackson-annotations-2.14.2.jar"/>
+            <classpath file="libs/imagej2/multiverse-core-0.7.0.jar"/>
+            <classpath file="libs/imagej2/scripting-jruby-0.3.1.jar"/>
+            <classpath file="libs/imagej2/commons-vfs2-2.0.jar"/>
+            <classpath file="libs/imagej2/jackson-core-2.14.2.jar"/>
+            <classpath file="libs/imagej2/nailgun-server-0.9.1.jar"/>
+            <classpath file="libs/imagej2/scripting-jython-1.0.1.jar"/>
+            <classpath file="libs/imagej2/compiler-interface-1.3.5.jar"/>
+            <classpath file="libs/imagej2/jackson-databind-2.14.2.jar"/>
+            <classpath file="libs/imagej2/netlib-java-0.9.3-renjin-patched-2.jar"/>
+            <classpath file="libs/imagej2/scripting-renjin-0.2.3.jar"/>
+            <classpath file="libs/imagej2/converter-jackson-2.9.0.jar"/>
+            <classpath file="libs/imagej2/jama-1.0.3.jar"/>
+            <classpath file="libs/imagej2/netty-buffer-4.1.45.Final.jar"/>
+            <classpath file="libs/imagej2/scripting-scala-0.3.2.jar"/>
+            <classpath file="libs/imagej2/datasets-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/java-sizeof-0.0.5.jar"/>
+            <classpath file="libs/imagej2/netty-codec-4.1.45.Final.jar"/>
+            <classpath file="libs/imagej2/service-0.14.0.jar"/>
+            <classpath file="libs/imagej2/dirgra-0.3.jar"/>
+            <classpath file="libs/imagej2/javassist-3.30.2-GA.jar"/>
+            <classpath file="libs/imagej2/netty-common-4.1.45.Final.jar"/>
+            <classpath file="libs/imagej2/slf4j-api-1.7.36.jar"/>
+            <classpath file="libs/imagej2/ejml-0.25.jar"/>
+            <classpath file="libs/imagej2/javax.servlet-api-3.1.0.jar"/>
+            <classpath file="libs/imagej2/netty-handler-4.1.45.Final.jar"/>
+            <classpath file="libs/imagej2/ST4-4.0.8.jar"/>
+            <classpath file="libs/imagej2/error_prone_annotations-2.10.0.jar"/>
+            <classpath file="libs/imagej2/jcodings-1.0.27.jar"/>
+            <classpath file="libs/imagej2/netty-resolver-4.1.45.Final.jar"/>
+            <classpath file="libs/imagej2/stats-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/f2jutil-0.8.jar"/>
+            <classpath file="libs/imagej2/jdatepicker-1.3.2.jar"/>
+            <classpath file="libs/imagej2/netty-transport-4.1.45.Final.jar"/>
+            <classpath file="libs/imagej2/swing-checkbox-tree-1.0.2.jar"/>
+            <classpath file="libs/imagej2/failureaccess-1.0.1.jar"/>
+            <classpath file="libs/imagej2/jffi-1.2.16-native.jar"/>
+            <classpath file="libs/imagej2/object-inspector-0.1.jar"/>
+            <classpath file="libs/imagej2/tasty-core_3-3.3.0.jar"/>
+            <classpath file="libs/imagej2/flatlaf-3.5.1.jar"/>
+            <classpath file="libs/imagej2/jffi-1.2.20.jar"/>
+            <classpath file="libs/imagej2/ojalgo-45.1.1.jar"/>
+            <classpath file="libs/imagej2/trove4j-3.0.3.jar"/>
+            <classpath file="libs/imagej2/gcc-runtime-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/jfreechart-1.5.5.jar"/>
+            <classpath file="libs/imagej2/okhttp-4.7.2.jar"/>
+            <classpath file="libs/imagej2/udunits-4.3.18.jar"/>
+            <classpath file="libs/imagej2/gpars-1.2.1.jar"/>
+            <classpath file="libs/imagej2/jfreesvg-3.4.3.jar"/>
+            <classpath file="libs/imagej2/okio-2.6.0.jar"/>
+            <classpath file="libs/imagej2/unsafe-fences-1.0.jar"/>
+            <classpath file="libs/imagej2/graphics-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/jhotdraw-7.6.0.jar"/>
+            <classpath file="libs/imagej2/options-1.4.jar"/>
+            <classpath file="libs/imagej2/util-interface-1.3.0.jar"/>
+            <classpath file="libs/imagej2/grDevices-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/jitk-tps-3.0.3.jar"/>
+            <classpath file="libs/imagej2/parsington-3.1.0.jar"/>
+            <classpath file="libs/imagej2/utils-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/groovy-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jline-2.14.5.jar"/>
+            <classpath file="libs/imagej2/plexus-utils-1.5.6.jar"/>
+            <classpath file="libs/imagej2/validation-api-2.0.1.Final.jar"/>
+            <classpath file="libs/imagej2/groovy-dateutil-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jline-reader-3.19.0.jar"/>
+            <classpath file="libs/imagej2/prettytime-4.0.1.Final.jar"/>
+            <classpath file="libs/imagej2/VectorGraphics2D-0.13.jar"/>
+            <classpath file="libs/imagej2/groovy-json-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jline-terminal-3.19.0.jar"/>
+            <classpath file="libs/imagej2/protobuf-java-3.7.0.jar"/>
+            <classpath file="libs/imagej2/xchart-3.5.4.jar"/>
+            <classpath file="libs/imagej2/groovy-jsr223-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jline-terminal-jna-3.19.0.jar"/>
+            <classpath file="libs/imagej2/reactive-streams-1.0.3.jar"/>
+            <classpath file="libs/imagej2/xerbla-0.8.jar"/>
+            <classpath file="libs/imagej2/groovy-swing-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jna-5.3.1.jar"/>
+            <classpath file="libs/imagej2/regexp-1.3.jar"/>
+            <classpath file="libs/imagej2/groovy-templates-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jnr-a64asm-1.0.0.jar"/>
+            <classpath file="libs/imagej2/renjin-appl-0.8.1906.jar"/>
 
             <!-- Workaround since the icon parameter for bundleapp
                  doesn't work. (It's not a bug in AppBundler but
@@ -2190,8 +2416,230 @@
         <copy file="libs/current/newt.all.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
         <copy file="libs/current/nativewindow.all.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
         <copy file="libs/current/xraylib.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
-        <copy file="libs/current/commons-math.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <!--copy file="libs/current/commons-math.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/-->
         <copy file="libs/current/JTransforms-3.1-with-dependencies.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/adapter-rxjava2-2.9.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/groovy-xml-4.0.18.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jnr-constants-0.9.12.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/renjin-core-0.8.1906.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/annotations-13.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/gson-2.8.6.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jnr-enxio-0.16.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/renjin-gnur-runtime-0.8.1906.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/ant-1.9.7.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/guava-21.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jnr-ffi-2.1.10.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/renjin-script-engine-0.8.1906.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/ant-launcher-1.9.7.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/httpclient-4.5.13.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jnr-netdb-1.1.6.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/retrofit-2.9.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/antlr-3.5.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/httpcore-4.4.14.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jnr-posix-3.0.50.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/rhino-1.7.14.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/antlr-runtime-3.5.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/icu4j-59.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jnr-unixsocket-0.17.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/rsyntaxtextarea-3.6.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/api-0.14.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/ij-1.54p.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jnr-x86asm-1.0.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/rxjava-2.0.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/app-launcher-2.0.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/ij1-patcher-2.0.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/joda-time-2.8.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scala-asm-9.4.0-scala-1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/asm-7.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imagej-2.17.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/joml-1.10.5.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scala-library-2.12.8.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/asm-analysis-7.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imagej-common-2.1.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/joni-2.1.15.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scala3-compiler_3-3.3.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/asm-commons-7.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imagej-deprecated-0.2.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jply-0.2.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scala3-interfaces-3.3.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/asm-tree-7.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imagej-legacy-2.0.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jruby-core-9.1.17.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scala3-library_3-3.3.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/asm-util-7.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imagej-mesh-0.8.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jruby-stdlib-9.1.17.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scifio-0.46.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/autocomplete-3.3.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imagej-mesh-io-0.1.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jsch-0.1.49.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scifio-jai-imageio-1.1.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/base64-2.3.8.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imagej-notebook-0.7.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jsr166y-1.7.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scifio-labeling-0.3.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/batch-processor-0.3.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imagej-ops-2.2.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jtransforms-2.4.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scijava-common-2.99.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/bcpkix-jdk15on-1.62.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imagej-plugins-batch-0.1.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jung-api-2.0.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scijava-io-http-0.3.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/bcprov-jdk15on-1.62.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imagej-plugins-commands-1.0.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jung-graph-impl-2.0.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scijava-optional-1.0.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/blas-0.8.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imagej-plugins-tools-0.3.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jython-slim-2.7.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scijava-plot-0.2.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/bsh-2.1.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imagej-plugins-uploader-ssh-0.3.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jzlib-1.1.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scijava-plugins-commands-0.2.5.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/bytelist-1.0.15.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imagej-plugins-uploader-webdav-0.3.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/kotlin-stdlib-1.3.71.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scijava-plugins-platforms-0.3.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/caffeine-2.9.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imagej-scripting-1.0.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/kotlin-stdlib-common-1.3.70.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scijava-plugins-text-markdown-0.1.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/checker-qual-3.19.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imagej-ui-awt-0.3.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/languagesupport-3.3.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scijava-plugins-text-plain-0.1.4.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/classgraph-4.8.162.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imagej-ui-swing-1.2.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/lapack-0.8.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scijava-search-3.0.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/client-0.14.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imagej-updater-2.0.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/markdownj-0.3.0-1.0.2b4.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scijava-table-1.0.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/clojure-1.8.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imglib2-7.1.5.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/maven-scm-api-1.4.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scijava-ui-awt-0.1.7.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/codemodel-2.6.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imglib2-algorithm-0.15.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/maven-scm-provider-svn-commons-1.4.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scijava-ui-swing-1.0.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/collections-generic-4.01.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imglib2-algorithm-fft-0.2.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/maven-scm-provider-svnexe-1.4.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/script-editor-1.1.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/commons-codec-1.11.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imglib2-cache-1.0.0-beta-17.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/mbknor-jackson-jsonschema_2.12-1.0.34.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/script-editor-jython-1.1.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/commons-compress-1.19.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imglib2-ij-2.0.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/methods-0.8.1906.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/script-editor-scala-0.2.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/commons-io-2.6.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imglib2-realtransform-4.0.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/miglayout-core-5.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scripting-beanshell-1.0.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/commons-lang3-3.12.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/imglib2-roi-0.15.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/miglayout-swing-5.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scripting-clojure-0.1.6.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/commons-logging-1.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/invokebinder-1.10.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/mines-jtk-20151125.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scripting-groovy-1.0.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/commons-math-2.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/ivy-2.5.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/minimaven-2.2.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scripting-java-0.4.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/commons-math3-3.6.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jackrabbit-webdav-2.21.7.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/modulator-1.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scripting-javascript-1.0.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/commons-text-1.6.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jackson-annotations-2.14.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/multiverse-core-0.7.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scripting-jruby-0.3.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/commons-vfs2-2.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jackson-core-2.14.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/nailgun-server-0.9.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scripting-jython-1.0.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/compiler-interface-1.3.5.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jackson-databind-2.14.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/netlib-java-0.9.3-renjin-patched-2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scripting-renjin-0.2.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/converter-jackson-2.9.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jama-1.0.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/netty-buffer-4.1.45.Final.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/scripting-scala-0.3.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/datasets-0.8.1906.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/java-sizeof-0.0.5.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/netty-codec-4.1.45.Final.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/service-0.14.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/dirgra-0.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/javassist-3.30.2-GA.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/netty-common-4.1.45.Final.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/slf4j-api-1.7.36.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/ejml-0.25.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/javax.servlet-api-3.1.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/netty-handler-4.1.45.Final.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/ST4-4.0.8.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/error_prone_annotations-2.10.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jcodings-1.0.27.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/netty-resolver-4.1.45.Final.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/stats-0.8.1906.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/f2jutil-0.8.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jdatepicker-1.3.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/netty-transport-4.1.45.Final.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/swing-checkbox-tree-1.0.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/failureaccess-1.0.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jffi-1.2.16-native.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/object-inspector-0.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/tasty-core_3-3.3.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/flatlaf-3.5.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jffi-1.2.20.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/ojalgo-45.1.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/trove4j-3.0.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/gcc-runtime-0.8.1906.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jfreechart-1.5.5.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/okhttp-4.7.2.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/udunits-4.3.18.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/gpars-1.2.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jfreesvg-3.4.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/okio-2.6.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/unsafe-fences-1.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/graphics-0.8.1906.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jhotdraw-7.6.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/options-1.4.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/util-interface-1.3.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/grDevices-0.8.1906.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jitk-tps-3.0.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/parsington-3.1.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/utils-0.8.1906.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/groovy-4.0.18.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jline-2.14.5.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/plexus-utils-1.5.6.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/validation-api-2.0.1.Final.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/groovy-dateutil-4.0.18.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jline-reader-3.19.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/prettytime-4.0.1.Final.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/VectorGraphics2D-0.13.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/groovy-json-4.0.18.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jline-terminal-3.19.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/protobuf-java-3.7.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/xchart-3.5.4.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/groovy-jsr223-4.0.18.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jline-terminal-jna-3.19.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/reactive-streams-1.0.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/xerbla-0.8.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/groovy-swing-4.0.18.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jna-5.3.1.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/regexp-1.3.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/groovy-templates-4.0.18.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/jnr-a64asm-1.0.0.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
+        <copy file="libs/imagej2/renjin-appl-0.8.1906.jar" todir="${app_osx_intel}/Maud.app/Contents/Java"/>
 
         <copy todir="${app_osx_intel}/Maud.app/Contents/MacOS/mtex" >
             <fileset dir="${src}/com/jtex/external/bin/mac64" includes="**"/>
@@ -2256,8 +2704,230 @@
             <!--classpath file="libs/current/xgridagent.jar"/>
             <classpath file="libs/current/xgridlib.jar"/-->
             <classpath file="libs/current/xraylib.jar"/>
-            <classpath file="libs/current/commons-math.jar"/>
+            <!--classpath file="libs/current/commons-math.jar"/-->
             <classpath file="libs/current/JTransforms-3.1-with-dependencies.jar"/>
+            <classpath file="libs/imagej2/adapter-rxjava2-2.9.0.jar"/>
+            <classpath file="libs/imagej2/groovy-xml-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jnr-constants-0.9.12.jar"/>
+            <classpath file="libs/imagej2/renjin-core-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/annotations-13.0.jar"/>
+            <classpath file="libs/imagej2/gson-2.8.6.jar"/>
+            <classpath file="libs/imagej2/jnr-enxio-0.16.jar"/>
+            <classpath file="libs/imagej2/renjin-gnur-runtime-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/ant-1.9.7.jar"/>
+            <classpath file="libs/imagej2/guava-21.0.jar"/>
+            <classpath file="libs/imagej2/jnr-ffi-2.1.10.jar"/>
+            <classpath file="libs/imagej2/renjin-script-engine-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/ant-launcher-1.9.7.jar"/>
+            <classpath file="libs/imagej2/httpclient-4.5.13.jar"/>
+            <classpath file="libs/imagej2/jnr-netdb-1.1.6.jar"/>
+            <classpath file="libs/imagej2/retrofit-2.9.0.jar"/>
+            <classpath file="libs/imagej2/antlr-3.5.2.jar"/>
+            <classpath file="libs/imagej2/httpcore-4.4.14.jar"/>
+            <classpath file="libs/imagej2/jnr-posix-3.0.50.jar"/>
+            <classpath file="libs/imagej2/rhino-1.7.14.jar"/>
+            <classpath file="libs/imagej2/antlr-runtime-3.5.3.jar"/>
+            <classpath file="libs/imagej2/icu4j-59.1.jar"/>
+            <classpath file="libs/imagej2/jnr-unixsocket-0.17.jar"/>
+            <classpath file="libs/imagej2/rsyntaxtextarea-3.6.0.jar"/>
+            <classpath file="libs/imagej2/api-0.14.0.jar"/>
+            <classpath file="libs/imagej2/ij-1.54p.jar"/>
+            <classpath file="libs/imagej2/jnr-x86asm-1.0.2.jar"/>
+            <classpath file="libs/imagej2/rxjava-2.0.0.jar"/>
+            <classpath file="libs/imagej2/app-launcher-2.0.0.jar"/>
+            <classpath file="libs/imagej2/ij1-patcher-2.0.0.jar"/>
+            <classpath file="libs/imagej2/joda-time-2.8.2.jar"/>
+            <classpath file="libs/imagej2/scala-asm-9.4.0-scala-1.jar"/>
+            <classpath file="libs/imagej2/asm-7.1.jar"/>
+            <classpath file="libs/imagej2/imagej-2.17.0.jar"/>
+            <classpath file="libs/imagej2/joml-1.10.5.jar"/>
+            <classpath file="libs/imagej2/scala-library-2.12.8.jar"/>
+            <classpath file="libs/imagej2/asm-analysis-7.1.jar"/>
+            <classpath file="libs/imagej2/imagej-common-2.1.1.jar"/>
+            <classpath file="libs/imagej2/joni-2.1.15.jar"/>
+            <classpath file="libs/imagej2/scala3-compiler_3-3.3.0.jar"/>
+            <classpath file="libs/imagej2/asm-commons-7.1.jar"/>
+            <classpath file="libs/imagej2/imagej-deprecated-0.2.0.jar"/>
+            <classpath file="libs/imagej2/jply-0.2.0.jar"/>
+            <classpath file="libs/imagej2/scala3-interfaces-3.3.0.jar"/>
+            <classpath file="libs/imagej2/asm-tree-7.1.jar"/>
+            <classpath file="libs/imagej2/imagej-legacy-2.0.3.jar"/>
+            <classpath file="libs/imagej2/jruby-core-9.1.17.0.jar"/>
+            <classpath file="libs/imagej2/scala3-library_3-3.3.0.jar"/>
+            <classpath file="libs/imagej2/asm-util-7.1.jar"/>
+            <classpath file="libs/imagej2/imagej-mesh-0.8.1.jar"/>
+            <classpath file="libs/imagej2/jruby-stdlib-9.1.17.0.jar"/>
+            <classpath file="libs/imagej2/scifio-0.46.0.jar"/>
+            <classpath file="libs/imagej2/autocomplete-3.3.2.jar"/>
+            <classpath file="libs/imagej2/imagej-mesh-io-0.1.2.jar"/>
+            <classpath file="libs/imagej2/jsch-0.1.49.jar"/>
+            <classpath file="libs/imagej2/scifio-jai-imageio-1.1.1.jar"/>
+            <classpath file="libs/imagej2/base64-2.3.8.jar"/>
+            <classpath file="libs/imagej2/imagej-notebook-0.7.1.jar"/>
+            <classpath file="libs/imagej2/jsr166y-1.7.0.jar"/>
+            <classpath file="libs/imagej2/scifio-labeling-0.3.1.jar"/>
+            <classpath file="libs/imagej2/batch-processor-0.3.0.jar"/>
+            <classpath file="libs/imagej2/imagej-ops-2.2.0.jar"/>
+            <classpath file="libs/imagej2/jtransforms-2.4.jar"/>
+            <classpath file="libs/imagej2/scijava-common-2.99.2.jar"/>
+            <classpath file="libs/imagej2/bcpkix-jdk15on-1.62.jar"/>
+            <classpath file="libs/imagej2/imagej-plugins-batch-0.1.1.jar"/>
+            <classpath file="libs/imagej2/jung-api-2.0.1.jar"/>
+            <classpath file="libs/imagej2/scijava-io-http-0.3.0.jar"/>
+            <classpath file="libs/imagej2/bcprov-jdk15on-1.62.jar"/>
+            <classpath file="libs/imagej2/imagej-plugins-commands-1.0.0.jar"/>
+            <classpath file="libs/imagej2/jung-graph-impl-2.0.1.jar"/>
+            <classpath file="libs/imagej2/scijava-optional-1.0.1.jar"/>
+            <classpath file="libs/imagej2/blas-0.8.jar"/>
+            <classpath file="libs/imagej2/imagej-plugins-tools-0.3.1.jar"/>
+            <classpath file="libs/imagej2/jython-slim-2.7.2.jar"/>
+            <classpath file="libs/imagej2/scijava-plot-0.2.0.jar"/>
+            <classpath file="libs/imagej2/bsh-2.1.1.jar"/>
+            <classpath file="libs/imagej2/imagej-plugins-uploader-ssh-0.3.2.jar"/>
+            <classpath file="libs/imagej2/jzlib-1.1.3.jar"/>
+            <classpath file="libs/imagej2/scijava-plugins-commands-0.2.5.jar"/>
+            <classpath file="libs/imagej2/bytelist-1.0.15.jar"/>
+            <classpath file="libs/imagej2/imagej-plugins-uploader-webdav-0.3.3.jar"/>
+            <classpath file="libs/imagej2/kotlin-stdlib-1.3.71.jar"/>
+            <classpath file="libs/imagej2/scijava-plugins-platforms-0.3.1.jar"/>
+            <classpath file="libs/imagej2/caffeine-2.9.3.jar"/>
+            <classpath file="libs/imagej2/imagej-scripting-1.0.0.jar"/>
+            <classpath file="libs/imagej2/kotlin-stdlib-common-1.3.70.jar"/>
+            <classpath file="libs/imagej2/scijava-plugins-text-markdown-0.1.3.jar"/>
+            <classpath file="libs/imagej2/checker-qual-3.19.0.jar"/>
+            <classpath file="libs/imagej2/imagej-ui-awt-0.3.1.jar"/>
+            <classpath file="libs/imagej2/languagesupport-3.3.0.jar"/>
+            <classpath file="libs/imagej2/scijava-plugins-text-plain-0.1.4.jar"/>
+            <classpath file="libs/imagej2/classgraph-4.8.162.jar"/>
+            <classpath file="libs/imagej2/imagej-ui-swing-1.2.2.jar"/>
+            <classpath file="libs/imagej2/lapack-0.8.jar"/>
+            <classpath file="libs/imagej2/scijava-search-3.0.0.jar"/>
+            <classpath file="libs/imagej2/client-0.14.0.jar"/>
+            <classpath file="libs/imagej2/imagej-updater-2.0.1.jar"/>
+            <classpath file="libs/imagej2/markdownj-0.3.0-1.0.2b4.jar"/>
+            <classpath file="libs/imagej2/scijava-table-1.0.2.jar"/>
+            <classpath file="libs/imagej2/clojure-1.8.0.jar"/>
+            <classpath file="libs/imagej2/imglib2-7.1.5.jar"/>
+            <classpath file="libs/imagej2/maven-scm-api-1.4.jar"/>
+            <classpath file="libs/imagej2/scijava-ui-awt-0.1.7.jar"/>
+            <classpath file="libs/imagej2/codemodel-2.6.jar"/>
+            <classpath file="libs/imagej2/imglib2-algorithm-0.15.3.jar"/>
+            <classpath file="libs/imagej2/maven-scm-provider-svn-commons-1.4.jar"/>
+            <classpath file="libs/imagej2/scijava-ui-swing-1.0.3.jar"/>
+            <classpath file="libs/imagej2/collections-generic-4.01.jar"/>
+            <classpath file="libs/imagej2/imglib2-algorithm-fft-0.2.1.jar"/>
+            <classpath file="libs/imagej2/maven-scm-provider-svnexe-1.4.jar"/>
+            <classpath file="libs/imagej2/script-editor-1.1.1.jar"/>
+            <classpath file="libs/imagej2/commons-codec-1.11.jar"/>
+            <classpath file="libs/imagej2/imglib2-cache-1.0.0-beta-17.jar"/>
+            <classpath file="libs/imagej2/mbknor-jackson-jsonschema_2.12-1.0.34.jar"/>
+            <classpath file="libs/imagej2/script-editor-jython-1.1.0.jar"/>
+            <classpath file="libs/imagej2/commons-compress-1.19.jar"/>
+            <classpath file="libs/imagej2/imglib2-ij-2.0.3.jar"/>
+            <classpath file="libs/imagej2/methods-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/script-editor-scala-0.2.1.jar"/>
+            <classpath file="libs/imagej2/commons-io-2.6.jar"/>
+            <classpath file="libs/imagej2/imglib2-realtransform-4.0.3.jar"/>
+            <classpath file="libs/imagej2/miglayout-core-5.3.jar"/>
+            <classpath file="libs/imagej2/scripting-beanshell-1.0.0.jar"/>
+            <classpath file="libs/imagej2/commons-lang3-3.12.0.jar"/>
+            <classpath file="libs/imagej2/imglib2-roi-0.15.2.jar"/>
+            <classpath file="libs/imagej2/miglayout-swing-5.3.jar"/>
+            <classpath file="libs/imagej2/scripting-clojure-0.1.6.jar"/>
+            <classpath file="libs/imagej2/commons-logging-1.2.jar"/>
+            <classpath file="libs/imagej2/invokebinder-1.10.jar"/>
+            <classpath file="libs/imagej2/mines-jtk-20151125.jar"/>
+            <classpath file="libs/imagej2/scripting-groovy-1.0.0.jar"/>
+            <classpath file="libs/imagej2/commons-math-2.2.jar"/>
+            <classpath file="libs/imagej2/ivy-2.5.1.jar"/>
+            <classpath file="libs/imagej2/minimaven-2.2.0.jar"/>
+            <classpath file="libs/imagej2/scripting-java-0.4.1.jar"/>
+            <classpath file="libs/imagej2/commons-math3-3.6.1.jar"/>
+            <classpath file="libs/imagej2/jackrabbit-webdav-2.21.7.jar"/>
+            <classpath file="libs/imagej2/modulator-1.0.jar"/>
+            <classpath file="libs/imagej2/scripting-javascript-1.0.0.jar"/>
+            <classpath file="libs/imagej2/commons-text-1.6.jar"/>
+            <classpath file="libs/imagej2/jackson-annotations-2.14.2.jar"/>
+            <classpath file="libs/imagej2/multiverse-core-0.7.0.jar"/>
+            <classpath file="libs/imagej2/scripting-jruby-0.3.1.jar"/>
+            <classpath file="libs/imagej2/commons-vfs2-2.0.jar"/>
+            <classpath file="libs/imagej2/jackson-core-2.14.2.jar"/>
+            <classpath file="libs/imagej2/nailgun-server-0.9.1.jar"/>
+            <classpath file="libs/imagej2/scripting-jython-1.0.1.jar"/>
+            <classpath file="libs/imagej2/compiler-interface-1.3.5.jar"/>
+            <classpath file="libs/imagej2/jackson-databind-2.14.2.jar"/>
+            <classpath file="libs/imagej2/netlib-java-0.9.3-renjin-patched-2.jar"/>
+            <classpath file="libs/imagej2/scripting-renjin-0.2.3.jar"/>
+            <classpath file="libs/imagej2/converter-jackson-2.9.0.jar"/>
+            <classpath file="libs/imagej2/jama-1.0.3.jar"/>
+            <classpath file="libs/imagej2/netty-buffer-4.1.45.Final.jar"/>
+            <classpath file="libs/imagej2/scripting-scala-0.3.2.jar"/>
+            <classpath file="libs/imagej2/datasets-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/java-sizeof-0.0.5.jar"/>
+            <classpath file="libs/imagej2/netty-codec-4.1.45.Final.jar"/>
+            <classpath file="libs/imagej2/service-0.14.0.jar"/>
+            <classpath file="libs/imagej2/dirgra-0.3.jar"/>
+            <classpath file="libs/imagej2/javassist-3.30.2-GA.jar"/>
+            <classpath file="libs/imagej2/netty-common-4.1.45.Final.jar"/>
+            <classpath file="libs/imagej2/slf4j-api-1.7.36.jar"/>
+            <classpath file="libs/imagej2/ejml-0.25.jar"/>
+            <classpath file="libs/imagej2/javax.servlet-api-3.1.0.jar"/>
+            <classpath file="libs/imagej2/netty-handler-4.1.45.Final.jar"/>
+            <classpath file="libs/imagej2/ST4-4.0.8.jar"/>
+            <classpath file="libs/imagej2/error_prone_annotations-2.10.0.jar"/>
+            <classpath file="libs/imagej2/jcodings-1.0.27.jar"/>
+            <classpath file="libs/imagej2/netty-resolver-4.1.45.Final.jar"/>
+            <classpath file="libs/imagej2/stats-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/f2jutil-0.8.jar"/>
+            <classpath file="libs/imagej2/jdatepicker-1.3.2.jar"/>
+            <classpath file="libs/imagej2/netty-transport-4.1.45.Final.jar"/>
+            <classpath file="libs/imagej2/swing-checkbox-tree-1.0.2.jar"/>
+            <classpath file="libs/imagej2/failureaccess-1.0.1.jar"/>
+            <classpath file="libs/imagej2/jffi-1.2.16-native.jar"/>
+            <classpath file="libs/imagej2/object-inspector-0.1.jar"/>
+            <classpath file="libs/imagej2/tasty-core_3-3.3.0.jar"/>
+            <classpath file="libs/imagej2/flatlaf-3.5.1.jar"/>
+            <classpath file="libs/imagej2/jffi-1.2.20.jar"/>
+            <classpath file="libs/imagej2/ojalgo-45.1.1.jar"/>
+            <classpath file="libs/imagej2/trove4j-3.0.3.jar"/>
+            <classpath file="libs/imagej2/gcc-runtime-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/jfreechart-1.5.5.jar"/>
+            <classpath file="libs/imagej2/okhttp-4.7.2.jar"/>
+            <classpath file="libs/imagej2/udunits-4.3.18.jar"/>
+            <classpath file="libs/imagej2/gpars-1.2.1.jar"/>
+            <classpath file="libs/imagej2/jfreesvg-3.4.3.jar"/>
+            <classpath file="libs/imagej2/okio-2.6.0.jar"/>
+            <classpath file="libs/imagej2/unsafe-fences-1.0.jar"/>
+            <classpath file="libs/imagej2/graphics-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/jhotdraw-7.6.0.jar"/>
+            <classpath file="libs/imagej2/options-1.4.jar"/>
+            <classpath file="libs/imagej2/util-interface-1.3.0.jar"/>
+            <classpath file="libs/imagej2/grDevices-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/jitk-tps-3.0.3.jar"/>
+            <classpath file="libs/imagej2/parsington-3.1.0.jar"/>
+            <classpath file="libs/imagej2/utils-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/groovy-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jline-2.14.5.jar"/>
+            <classpath file="libs/imagej2/plexus-utils-1.5.6.jar"/>
+            <classpath file="libs/imagej2/validation-api-2.0.1.Final.jar"/>
+            <classpath file="libs/imagej2/groovy-dateutil-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jline-reader-3.19.0.jar"/>
+            <classpath file="libs/imagej2/prettytime-4.0.1.Final.jar"/>
+            <classpath file="libs/imagej2/VectorGraphics2D-0.13.jar"/>
+            <classpath file="libs/imagej2/groovy-json-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jline-terminal-3.19.0.jar"/>
+            <classpath file="libs/imagej2/protobuf-java-3.7.0.jar"/>
+            <classpath file="libs/imagej2/xchart-3.5.4.jar"/>
+            <classpath file="libs/imagej2/groovy-jsr223-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jline-terminal-jna-3.19.0.jar"/>
+            <classpath file="libs/imagej2/reactive-streams-1.0.3.jar"/>
+            <classpath file="libs/imagej2/xerbla-0.8.jar"/>
+            <classpath file="libs/imagej2/groovy-swing-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jna-5.3.1.jar"/>
+            <classpath file="libs/imagej2/regexp-1.3.jar"/>
+            <classpath file="libs/imagej2/groovy-templates-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jnr-a64asm-1.0.0.jar"/>
+            <classpath file="libs/imagej2/renjin-appl-0.8.1906.jar"/>
 
             <!-- Workaround since the icon parameter for bundleapp
                  doesn't work. (It's not a bug in AppBundler but
@@ -2443,8 +3113,230 @@
             <!--classpath file="libs/current/xgridagent.jar"/>
             <classpath file="libs/current/xgridlib.jar"/-->
             <classpath file="libs/current/xraylib.jar"/>
-            <classpath file="libs/current/commons-math.jar"/>
+            <!--classpath file="libs/current/commons-math.jar"/-->
             <classpath file="libs/current/JTransforms-3.1-with-dependencies.jar"/>
+            <classpath file="libs/imagej2/adapter-rxjava2-2.9.0.jar"/>
+            <classpath file="libs/imagej2/groovy-xml-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jnr-constants-0.9.12.jar"/>
+            <classpath file="libs/imagej2/renjin-core-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/annotations-13.0.jar"/>
+            <classpath file="libs/imagej2/gson-2.8.6.jar"/>
+            <classpath file="libs/imagej2/jnr-enxio-0.16.jar"/>
+            <classpath file="libs/imagej2/renjin-gnur-runtime-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/ant-1.9.7.jar"/>
+            <classpath file="libs/imagej2/guava-21.0.jar"/>
+            <classpath file="libs/imagej2/jnr-ffi-2.1.10.jar"/>
+            <classpath file="libs/imagej2/renjin-script-engine-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/ant-launcher-1.9.7.jar"/>
+            <classpath file="libs/imagej2/httpclient-4.5.13.jar"/>
+            <classpath file="libs/imagej2/jnr-netdb-1.1.6.jar"/>
+            <classpath file="libs/imagej2/retrofit-2.9.0.jar"/>
+            <classpath file="libs/imagej2/antlr-3.5.2.jar"/>
+            <classpath file="libs/imagej2/httpcore-4.4.14.jar"/>
+            <classpath file="libs/imagej2/jnr-posix-3.0.50.jar"/>
+            <classpath file="libs/imagej2/rhino-1.7.14.jar"/>
+            <classpath file="libs/imagej2/antlr-runtime-3.5.3.jar"/>
+            <classpath file="libs/imagej2/icu4j-59.1.jar"/>
+            <classpath file="libs/imagej2/jnr-unixsocket-0.17.jar"/>
+            <classpath file="libs/imagej2/rsyntaxtextarea-3.6.0.jar"/>
+            <classpath file="libs/imagej2/api-0.14.0.jar"/>
+            <classpath file="libs/imagej2/ij-1.54p.jar"/>
+            <classpath file="libs/imagej2/jnr-x86asm-1.0.2.jar"/>
+            <classpath file="libs/imagej2/rxjava-2.0.0.jar"/>
+            <classpath file="libs/imagej2/app-launcher-2.0.0.jar"/>
+            <classpath file="libs/imagej2/ij1-patcher-2.0.0.jar"/>
+            <classpath file="libs/imagej2/joda-time-2.8.2.jar"/>
+            <classpath file="libs/imagej2/scala-asm-9.4.0-scala-1.jar"/>
+            <classpath file="libs/imagej2/asm-7.1.jar"/>
+            <classpath file="libs/imagej2/imagej-2.17.0.jar"/>
+            <classpath file="libs/imagej2/joml-1.10.5.jar"/>
+            <classpath file="libs/imagej2/scala-library-2.12.8.jar"/>
+            <classpath file="libs/imagej2/asm-analysis-7.1.jar"/>
+            <classpath file="libs/imagej2/imagej-common-2.1.1.jar"/>
+            <classpath file="libs/imagej2/joni-2.1.15.jar"/>
+            <classpath file="libs/imagej2/scala3-compiler_3-3.3.0.jar"/>
+            <classpath file="libs/imagej2/asm-commons-7.1.jar"/>
+            <classpath file="libs/imagej2/imagej-deprecated-0.2.0.jar"/>
+            <classpath file="libs/imagej2/jply-0.2.0.jar"/>
+            <classpath file="libs/imagej2/scala3-interfaces-3.3.0.jar"/>
+            <classpath file="libs/imagej2/asm-tree-7.1.jar"/>
+            <classpath file="libs/imagej2/imagej-legacy-2.0.3.jar"/>
+            <classpath file="libs/imagej2/jruby-core-9.1.17.0.jar"/>
+            <classpath file="libs/imagej2/scala3-library_3-3.3.0.jar"/>
+            <classpath file="libs/imagej2/asm-util-7.1.jar"/>
+            <classpath file="libs/imagej2/imagej-mesh-0.8.1.jar"/>
+            <classpath file="libs/imagej2/jruby-stdlib-9.1.17.0.jar"/>
+            <classpath file="libs/imagej2/scifio-0.46.0.jar"/>
+            <classpath file="libs/imagej2/autocomplete-3.3.2.jar"/>
+            <classpath file="libs/imagej2/imagej-mesh-io-0.1.2.jar"/>
+            <classpath file="libs/imagej2/jsch-0.1.49.jar"/>
+            <classpath file="libs/imagej2/scifio-jai-imageio-1.1.1.jar"/>
+            <classpath file="libs/imagej2/base64-2.3.8.jar"/>
+            <classpath file="libs/imagej2/imagej-notebook-0.7.1.jar"/>
+            <classpath file="libs/imagej2/jsr166y-1.7.0.jar"/>
+            <classpath file="libs/imagej2/scifio-labeling-0.3.1.jar"/>
+            <classpath file="libs/imagej2/batch-processor-0.3.0.jar"/>
+            <classpath file="libs/imagej2/imagej-ops-2.2.0.jar"/>
+            <classpath file="libs/imagej2/jtransforms-2.4.jar"/>
+            <classpath file="libs/imagej2/scijava-common-2.99.2.jar"/>
+            <classpath file="libs/imagej2/bcpkix-jdk15on-1.62.jar"/>
+            <classpath file="libs/imagej2/imagej-plugins-batch-0.1.1.jar"/>
+            <classpath file="libs/imagej2/jung-api-2.0.1.jar"/>
+            <classpath file="libs/imagej2/scijava-io-http-0.3.0.jar"/>
+            <classpath file="libs/imagej2/bcprov-jdk15on-1.62.jar"/>
+            <classpath file="libs/imagej2/imagej-plugins-commands-1.0.0.jar"/>
+            <classpath file="libs/imagej2/jung-graph-impl-2.0.1.jar"/>
+            <classpath file="libs/imagej2/scijava-optional-1.0.1.jar"/>
+            <classpath file="libs/imagej2/blas-0.8.jar"/>
+            <classpath file="libs/imagej2/imagej-plugins-tools-0.3.1.jar"/>
+            <classpath file="libs/imagej2/jython-slim-2.7.2.jar"/>
+            <classpath file="libs/imagej2/scijava-plot-0.2.0.jar"/>
+            <classpath file="libs/imagej2/bsh-2.1.1.jar"/>
+            <classpath file="libs/imagej2/imagej-plugins-uploader-ssh-0.3.2.jar"/>
+            <classpath file="libs/imagej2/jzlib-1.1.3.jar"/>
+            <classpath file="libs/imagej2/scijava-plugins-commands-0.2.5.jar"/>
+            <classpath file="libs/imagej2/bytelist-1.0.15.jar"/>
+            <classpath file="libs/imagej2/imagej-plugins-uploader-webdav-0.3.3.jar"/>
+            <classpath file="libs/imagej2/kotlin-stdlib-1.3.71.jar"/>
+            <classpath file="libs/imagej2/scijava-plugins-platforms-0.3.1.jar"/>
+            <classpath file="libs/imagej2/caffeine-2.9.3.jar"/>
+            <classpath file="libs/imagej2/imagej-scripting-1.0.0.jar"/>
+            <classpath file="libs/imagej2/kotlin-stdlib-common-1.3.70.jar"/>
+            <classpath file="libs/imagej2/scijava-plugins-text-markdown-0.1.3.jar"/>
+            <classpath file="libs/imagej2/checker-qual-3.19.0.jar"/>
+            <classpath file="libs/imagej2/imagej-ui-awt-0.3.1.jar"/>
+            <classpath file="libs/imagej2/languagesupport-3.3.0.jar"/>
+            <classpath file="libs/imagej2/scijava-plugins-text-plain-0.1.4.jar"/>
+            <classpath file="libs/imagej2/classgraph-4.8.162.jar"/>
+            <classpath file="libs/imagej2/imagej-ui-swing-1.2.2.jar"/>
+            <classpath file="libs/imagej2/lapack-0.8.jar"/>
+            <classpath file="libs/imagej2/scijava-search-3.0.0.jar"/>
+            <classpath file="libs/imagej2/client-0.14.0.jar"/>
+            <classpath file="libs/imagej2/imagej-updater-2.0.1.jar"/>
+            <classpath file="libs/imagej2/markdownj-0.3.0-1.0.2b4.jar"/>
+            <classpath file="libs/imagej2/scijava-table-1.0.2.jar"/>
+            <classpath file="libs/imagej2/clojure-1.8.0.jar"/>
+            <classpath file="libs/imagej2/imglib2-7.1.5.jar"/>
+            <classpath file="libs/imagej2/maven-scm-api-1.4.jar"/>
+            <classpath file="libs/imagej2/scijava-ui-awt-0.1.7.jar"/>
+            <classpath file="libs/imagej2/codemodel-2.6.jar"/>
+            <classpath file="libs/imagej2/imglib2-algorithm-0.15.3.jar"/>
+            <classpath file="libs/imagej2/maven-scm-provider-svn-commons-1.4.jar"/>
+            <classpath file="libs/imagej2/scijava-ui-swing-1.0.3.jar"/>
+            <classpath file="libs/imagej2/collections-generic-4.01.jar"/>
+            <classpath file="libs/imagej2/imglib2-algorithm-fft-0.2.1.jar"/>
+            <classpath file="libs/imagej2/maven-scm-provider-svnexe-1.4.jar"/>
+            <classpath file="libs/imagej2/script-editor-1.1.1.jar"/>
+            <classpath file="libs/imagej2/commons-codec-1.11.jar"/>
+            <classpath file="libs/imagej2/imglib2-cache-1.0.0-beta-17.jar"/>
+            <classpath file="libs/imagej2/mbknor-jackson-jsonschema_2.12-1.0.34.jar"/>
+            <classpath file="libs/imagej2/script-editor-jython-1.1.0.jar"/>
+            <classpath file="libs/imagej2/commons-compress-1.19.jar"/>
+            <classpath file="libs/imagej2/imglib2-ij-2.0.3.jar"/>
+            <classpath file="libs/imagej2/methods-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/script-editor-scala-0.2.1.jar"/>
+            <classpath file="libs/imagej2/commons-io-2.6.jar"/>
+            <classpath file="libs/imagej2/imglib2-realtransform-4.0.3.jar"/>
+            <classpath file="libs/imagej2/miglayout-core-5.3.jar"/>
+            <classpath file="libs/imagej2/scripting-beanshell-1.0.0.jar"/>
+            <classpath file="libs/imagej2/commons-lang3-3.12.0.jar"/>
+            <classpath file="libs/imagej2/imglib2-roi-0.15.2.jar"/>
+            <classpath file="libs/imagej2/miglayout-swing-5.3.jar"/>
+            <classpath file="libs/imagej2/scripting-clojure-0.1.6.jar"/>
+            <classpath file="libs/imagej2/commons-logging-1.2.jar"/>
+            <classpath file="libs/imagej2/invokebinder-1.10.jar"/>
+            <classpath file="libs/imagej2/mines-jtk-20151125.jar"/>
+            <classpath file="libs/imagej2/scripting-groovy-1.0.0.jar"/>
+            <classpath file="libs/imagej2/commons-math-2.2.jar"/>
+            <classpath file="libs/imagej2/ivy-2.5.1.jar"/>
+            <classpath file="libs/imagej2/minimaven-2.2.0.jar"/>
+            <classpath file="libs/imagej2/scripting-java-0.4.1.jar"/>
+            <classpath file="libs/imagej2/commons-math3-3.6.1.jar"/>
+            <classpath file="libs/imagej2/jackrabbit-webdav-2.21.7.jar"/>
+            <classpath file="libs/imagej2/modulator-1.0.jar"/>
+            <classpath file="libs/imagej2/scripting-javascript-1.0.0.jar"/>
+            <classpath file="libs/imagej2/commons-text-1.6.jar"/>
+            <classpath file="libs/imagej2/jackson-annotations-2.14.2.jar"/>
+            <classpath file="libs/imagej2/multiverse-core-0.7.0.jar"/>
+            <classpath file="libs/imagej2/scripting-jruby-0.3.1.jar"/>
+            <classpath file="libs/imagej2/commons-vfs2-2.0.jar"/>
+            <classpath file="libs/imagej2/jackson-core-2.14.2.jar"/>
+            <classpath file="libs/imagej2/nailgun-server-0.9.1.jar"/>
+            <classpath file="libs/imagej2/scripting-jython-1.0.1.jar"/>
+            <classpath file="libs/imagej2/compiler-interface-1.3.5.jar"/>
+            <classpath file="libs/imagej2/jackson-databind-2.14.2.jar"/>
+            <classpath file="libs/imagej2/netlib-java-0.9.3-renjin-patched-2.jar"/>
+            <classpath file="libs/imagej2/scripting-renjin-0.2.3.jar"/>
+            <classpath file="libs/imagej2/converter-jackson-2.9.0.jar"/>
+            <classpath file="libs/imagej2/jama-1.0.3.jar"/>
+            <classpath file="libs/imagej2/netty-buffer-4.1.45.Final.jar"/>
+            <classpath file="libs/imagej2/scripting-scala-0.3.2.jar"/>
+            <classpath file="libs/imagej2/datasets-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/java-sizeof-0.0.5.jar"/>
+            <classpath file="libs/imagej2/netty-codec-4.1.45.Final.jar"/>
+            <classpath file="libs/imagej2/service-0.14.0.jar"/>
+            <classpath file="libs/imagej2/dirgra-0.3.jar"/>
+            <classpath file="libs/imagej2/javassist-3.30.2-GA.jar"/>
+            <classpath file="libs/imagej2/netty-common-4.1.45.Final.jar"/>
+            <classpath file="libs/imagej2/slf4j-api-1.7.36.jar"/>
+            <classpath file="libs/imagej2/ejml-0.25.jar"/>
+            <classpath file="libs/imagej2/javax.servlet-api-3.1.0.jar"/>
+            <classpath file="libs/imagej2/netty-handler-4.1.45.Final.jar"/>
+            <classpath file="libs/imagej2/ST4-4.0.8.jar"/>
+            <classpath file="libs/imagej2/error_prone_annotations-2.10.0.jar"/>
+            <classpath file="libs/imagej2/jcodings-1.0.27.jar"/>
+            <classpath file="libs/imagej2/netty-resolver-4.1.45.Final.jar"/>
+            <classpath file="libs/imagej2/stats-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/f2jutil-0.8.jar"/>
+            <classpath file="libs/imagej2/jdatepicker-1.3.2.jar"/>
+            <classpath file="libs/imagej2/netty-transport-4.1.45.Final.jar"/>
+            <classpath file="libs/imagej2/swing-checkbox-tree-1.0.2.jar"/>
+            <classpath file="libs/imagej2/failureaccess-1.0.1.jar"/>
+            <classpath file="libs/imagej2/jffi-1.2.16-native.jar"/>
+            <classpath file="libs/imagej2/object-inspector-0.1.jar"/>
+            <classpath file="libs/imagej2/tasty-core_3-3.3.0.jar"/>
+            <classpath file="libs/imagej2/flatlaf-3.5.1.jar"/>
+            <classpath file="libs/imagej2/jffi-1.2.20.jar"/>
+            <classpath file="libs/imagej2/ojalgo-45.1.1.jar"/>
+            <classpath file="libs/imagej2/trove4j-3.0.3.jar"/>
+            <classpath file="libs/imagej2/gcc-runtime-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/jfreechart-1.5.5.jar"/>
+            <classpath file="libs/imagej2/okhttp-4.7.2.jar"/>
+            <classpath file="libs/imagej2/udunits-4.3.18.jar"/>
+            <classpath file="libs/imagej2/gpars-1.2.1.jar"/>
+            <classpath file="libs/imagej2/jfreesvg-3.4.3.jar"/>
+            <classpath file="libs/imagej2/okio-2.6.0.jar"/>
+            <classpath file="libs/imagej2/unsafe-fences-1.0.jar"/>
+            <classpath file="libs/imagej2/graphics-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/jhotdraw-7.6.0.jar"/>
+            <classpath file="libs/imagej2/options-1.4.jar"/>
+            <classpath file="libs/imagej2/util-interface-1.3.0.jar"/>
+            <classpath file="libs/imagej2/grDevices-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/jitk-tps-3.0.3.jar"/>
+            <classpath file="libs/imagej2/parsington-3.1.0.jar"/>
+            <classpath file="libs/imagej2/utils-0.8.1906.jar"/>
+            <classpath file="libs/imagej2/groovy-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jline-2.14.5.jar"/>
+            <classpath file="libs/imagej2/plexus-utils-1.5.6.jar"/>
+            <classpath file="libs/imagej2/validation-api-2.0.1.Final.jar"/>
+            <classpath file="libs/imagej2/groovy-dateutil-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jline-reader-3.19.0.jar"/>
+            <classpath file="libs/imagej2/prettytime-4.0.1.Final.jar"/>
+            <classpath file="libs/imagej2/VectorGraphics2D-0.13.jar"/>
+            <classpath file="libs/imagej2/groovy-json-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jline-terminal-3.19.0.jar"/>
+            <classpath file="libs/imagej2/protobuf-java-3.7.0.jar"/>
+            <classpath file="libs/imagej2/xchart-3.5.4.jar"/>
+            <classpath file="libs/imagej2/groovy-jsr223-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jline-terminal-jna-3.19.0.jar"/>
+            <classpath file="libs/imagej2/reactive-streams-1.0.3.jar"/>
+            <classpath file="libs/imagej2/xerbla-0.8.jar"/>
+            <classpath file="libs/imagej2/groovy-swing-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jna-5.3.1.jar"/>
+            <classpath file="libs/imagej2/regexp-1.3.jar"/>
+            <classpath file="libs/imagej2/groovy-templates-4.0.18.jar"/>
+            <classpath file="libs/imagej2/jnr-a64asm-1.0.0.jar"/>
+            <classpath file="libs/imagej2/renjin-appl-0.8.1906.jar"/>
 
             <!-- Workaround since the icon parameter for bundleapp
                  doesn't work. (It's not a bug in AppBundler but

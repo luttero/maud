@@ -44,19 +44,17 @@ public class MultiSpectraGeneration extends OvalSpectraSelection {
   }
 
   public void run(ImageProcessor ip) {
-//    checkExistingRoi();
-//    imp.getCalibration().setUnit("mm");
-    (new Thread() {
-      public void run() {
-        double radius = MaudPreferences.getDouble("camera.defaultRadius", 194.71964);
-        LaueOvalStepRoi roi = new LaueOvalStepRoi(imp, radius);
-	      Roi usableRoi = imp.getRoi();
-        imp.setRoi(roi);
-        if (getParameters((LaueOvalStepRoi) imp.getRoi()))
-//		OvalSpectraPlot p = new OvalSpectraPlot(imp, radius);
-          new SpectraProfilePlot(imp, false).createWindow(imp, usableRoi);
-      }
-    }).start();
+    new Thread(() -> runForCommand(ip), "MAUD spectrum integration").start();
+  }
+
+  @Override
+  public void runForCommand(ImageProcessor ip) {
+    double radius = MaudPreferences.getDouble("camera.defaultRadius", 194.71964);
+    LaueOvalStepRoi roi = new LaueOvalStepRoi(imp, radius);
+    Roi usableRoi = imp.getRoi();
+    imp.setRoi(roi);
+    if (getParameters((LaueOvalStepRoi) imp.getRoi()))
+      new SpectraProfilePlot(imp, false).createWindow(imp, usableRoi);
   }
 
   boolean getParameters(LaueOvalStepRoi roi) {

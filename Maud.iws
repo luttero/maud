@@ -5,18 +5,41 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="61caab25-241f-4ab1-85f0-b423f2950da9" name="Changes" comment="Fix to post on the website">
+      <change beforePath="$PROJECT_DIR$/Maud.iml" beforeDir="false" afterPath="$PROJECT_DIR$/Maud.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Maud.ipr" beforeDir="false" afterPath="$PROJECT_DIR$/Maud.ipr" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Maud.iws" beforeDir="false" afterPath="$PROJECT_DIR$/Maud.iws" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build.xml" beforeDir="false" afterPath="$PROJECT_DIR$/build.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/libs/current/Examples.jar" beforeDir="false" afterPath="$PROJECT_DIR$/libs/current/Examples.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/libs/current/Files.jar" beforeDir="false" afterPath="$PROJECT_DIR$/libs/current/Files.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/libs/current/Help.jar" beforeDir="false" afterPath="$PROJECT_DIR$/libs/current/Help.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/libs/current/ij.jar" beforeDir="false" afterPath="$PROJECT_DIR$/libs/current/ij.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/libs/current/miscLib.jar" beforeDir="false" afterPath="$PROJECT_DIR$/libs/current/miscLib.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/radiographema/Maud.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/radiographema/Maud.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/help/readme.txt" beforeDir="false" afterPath="$PROJECT_DIR$/src/help/readme.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/DifferencePlot2D.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/DifferencePlot2D.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/DifferencePlot2DPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/DifferencePlot2DPanel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/MultiPlotFitting.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/MultiPlotFitting.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/MultiPlotFitting2D.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/MultiPlotFitting2D.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/MultiPlotFitting2DPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/MultiPlotFitting2DPanel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/PlotDataFile.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/PlotDataFile.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/PlotFitting.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/PlotFitting.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/SpectrumPlotPanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/SpectrumPlotPanel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/it/unitn/ing/rista/diffr/DataFileSet.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/it/unitn/ing/rista/diffr/DataFileSet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ij/AreaImage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ij/AreaImage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ij/IJ_Props.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ij/gui/PlotWindow.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ij/plugin/BrukerImageReader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ij/plugin/BrukerImageReader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ij/plugin/D19ImageReader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ij/plugin/D19ImageReader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ij/plugin/D19ImageReaderASCII.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ij/plugin/D19ImageReaderASCII.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ij/plugin/DM3_Reader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ij/plugin/DM3_Reader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ij/plugin/EdfRead.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ij/plugin/EdfRead.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ij/plugin/FromOdeigerToTiff.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ij/plugin/FromOdeigerToTiff.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ij/plugin/KCDReader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ij/plugin/KCDReader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ij/plugin/SISReader.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ij/plugin/SISReader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ij/plugin/SumImagesByRules.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ij/plugin/SumImagesByRules.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ij/plugin/XFELImagesManipulator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ij/plugin/XFELImagesManipulator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ij/plugin/filter/MultiSpectraFromLinearImage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ij/plugin/filter/MultiSpectraFromLinearImage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ij/plugin/filter/MultiSpectraFromReflectionFlatCCD.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ij/plugin/filter/MultiSpectraFromReflectionFlatCCD.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ij/plugin/filter/MultiSpectraGeneration.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ij/plugin/filter/MultiSpectraGeneration.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ij/plugin/filter/MultiSpectraImage2D.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ij/plugin/filter/MultiSpectraImage2D.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ij/plugin/filter/OvalSpectraSelection.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ij/plugin/filter/OvalSpectraSelection.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/ij/plugin/filter/SpectraProfiler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ij/plugin/filter/SpectraProfiler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/DataD.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/DataD.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/InstrumentD.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/it/unitn/ing/rista/awt/InstrumentD.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/it/unitn/ing/rista/diffr/Instrument.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/it/unitn/ing/rista/diffr/Instrument.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/it/unitn/ing/rista/diffr/instrument/AngleEnergyMapInstrument.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/it/unitn/ing/rista/diffr/instrument/AngleEnergyMapInstrument.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/it/unitn/ing/rista/diffr/instrument/XRFInstrument.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/it/unitn/ing/rista/diffr/instrument/XRFInstrument.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/it/unitn/ing/rista/util/Constants.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/it/unitn/ing/rista/util/Constants.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -57,63 +80,63 @@
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000000003171738" />
-      <entry key="S5" value="1.0002962685927155" />
-      <entry key="S10" value="1.0450109152739409" />
-      <entry key="S30" value="3.499816094122828" />
-      <entry key="S60" value="9.318428683258922" />
-      <entry key="M2" value="16.842008807580115" />
-      <entry key="M5" value="25.26169463027822" />
-      <entry key="M10" value="32.05356217416164" />
-      <entry key="M15" value="38.9030601801053" />
-      <entry key="M30" value="57.31558573147095" />
-      <entry key="H1" value="82.08108990895788" />
-      <entry key="H2" value="112.78027955480975" />
-      <entry key="H4" value="143.4966506954826" />
-      <entry key="D1" value="197.652338766046" />
-      <entry key="W1" value="841.631691926204" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000000002243" />
+      <entry key="S10" value="1.0000004945259269" />
+      <entry key="S30" value="1.0123305076904026" />
+      <entry key="S60" value="1.1944085466815768" />
+      <entry key="M2" value="1.8461513497172253" />
+      <entry key="M5" value="3.5104425603002096" />
+      <entry key="M10" value="6.747753850488699" />
+      <entry key="M15" value="11.754894445828112" />
+      <entry key="M30" value="32.89751826711644" />
+      <entry key="H1" value="72.95430177971049" />
+      <entry key="H2" value="125.1468342008171" />
+      <entry key="H4" value="176.97521255479344" />
+      <entry key="D1" value="262.20183705570247" />
+      <entry key="W1" value="910.6922888935146" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="8.703479563055983E-256" />
-      <entry key="S5" value="9.459695685436369E-103" />
-      <entry key="S10" value="9.726096691600584E-52" />
-      <entry key="S30" value="9.907852387084288E-18" />
-      <entry key="S60" value="3.147674123394017E-9" />
-      <entry key="M2" value="5.61041364196439E-5" />
-      <entry key="M5" value="0.01993416059731874" />
-      <entry key="M10" value="0.14119122988973548" />
-      <entry key="M15" value="0.2715755696637245" />
-      <entry key="M30" value="0.5941778862051914" />
-      <entry key="H1" value="1.8442682154967585" />
-      <entry key="H2" value="5.694875159833312" />
-      <entry key="H4" value="11.343753996083821" />
-      <entry key="D1" value="21.573836968598055" />
-      <entry key="W1" value="142.11486360863844" />
+      <entry key="S2" value="4.474866678348862E-176" />
+      <entry key="S5" value="7.249566538532123E-71" />
+      <entry key="S10" value="8.514438641820215E-36" />
+      <entry key="S30" value="2.041982457195421E-12" />
+      <entry key="S60" value="1.4289795160167348E-6" />
+      <entry key="M2" value="0.0011953993123709026" />
+      <entry key="M5" value="0.06776523479005465" />
+      <entry key="M10" value="0.2608391147363665" />
+      <entry key="M15" value="0.4141886123886444" />
+      <entry key="M30" value="0.7303904533041652" />
+      <entry key="H1" value="1.5243017806214372" />
+      <entry key="H2" value="4.465081325631732" />
+      <entry key="H4" value="9.928442853021771" />
+      <entry key="D1" value="21.74164676240087" />
+      <entry key="W1" value="142.3261825269979" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.7526233737055336" />
-      <entry key="MS500" value="0.9447470409972061" />
-      <entry key="S2" value="0.9858909618232929" />
-      <entry key="S5" value="0.994628244580345" />
-      <entry key="S10" value="1.0421478351277302" />
-      <entry key="S30" value="3.498389730548973" />
-      <entry key="S60" value="9.317116971554295" />
-      <entry key="M2" value="16.840696539801726" />
-      <entry key="M5" value="25.2772400737394" />
-      <entry key="M10" value="32.18679665303461" />
-      <entry key="M15" value="39.16583381083124" />
-      <entry key="M30" value="57.90185472832256" />
-      <entry key="H1" value="83.91844144922102" />
-      <entry key="H2" value="118.46850709342544" />
-      <entry key="H4" value="154.83493610020608" />
-      <entry key="D1" value="219.22459715515313" />
-      <entry key="W1" value="983.7447722118203" />
+      <entry key="MS100" value="0.8408964152537146" />
+      <entry key="MS500" value="0.9659363289248455" />
+      <entry key="S2" value="0.9913730874626621" />
+      <entry key="S5" value="0.9965402628280908" />
+      <entry key="S10" value="0.9982691214104203" />
+      <entry key="S30" value="1.0114088982113127" />
+      <entry key="S60" value="1.1899577416933558" />
+      <entry key="M2" value="1.8359767414071164" />
+      <entry key="M5" value="3.561106359545757" />
+      <entry key="M10" value="6.988195549524937" />
+      <entry key="M15" value="12.14845430489736" />
+      <entry key="M30" value="33.609696543219464" />
+      <entry key="H1" value="74.46422652302634" />
+      <entry key="H2" value="129.60076378012891" />
+      <entry key="H4" value="186.89547741693232" />
+      <entry key="D1" value="283.94126757938767" />
+      <entry key="W1" value="1053.016596789062" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="CurrentFile" />
+    <option name="selectedTabId" value="ProjectErrors" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7
@@ -129,6 +152,7 @@
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
+    &quot;Application.MaudSpeed.executor&quot;: &quot;Debug&quot;,
     &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
@@ -147,10 +171,10 @@
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Problems&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Libraries&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.291954&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.sourceCode.JAVA&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;MavenSettings&quot;,
     &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
@@ -248,6 +272,15 @@
       <workItem from="1791813668936" duration="11640000" />
       <workItem from="1791988741844" duration="1976000" />
       <workItem from="1793809963952" duration="3120000" />
+      <workItem from="1793813106462" duration="781000" />
+      <workItem from="1795180178664" duration="1321000" />
+      <workItem from="1796473821381" duration="4731000" />
+      <workItem from="1796807664852" duration="694000" />
+      <workItem from="1797519350187" duration="177000" />
+      <workItem from="1797519959860" duration="1548000" />
+      <workItem from="1797521539237" duration="289000" />
+      <workItem from="1797521849645" duration="3782000" />
+      <workItem from="1797526620208" duration="3957000" />
     </task>
     <task id="LOCAL-00001" summary="New version 5/2023&#10;Some modifications on GSASDataFile and more options for plotting types.">
       <created>1684773902547</created>

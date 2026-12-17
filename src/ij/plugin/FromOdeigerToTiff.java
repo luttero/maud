@@ -1,96 +1,103 @@
-/*
- * @(#)FromOdeigerToTiff.java created May 4, 2021 Povo
- *
- * Copyright (c) 2021 Luca Lutterotti All Rights Reserved.
- *
- * This software is the research result of Luca Lutterotti and it is
- * provided as it is as confidential and proprietary information.
- * You shall not disclose such Confidential Information and shall use
- * it only in accordance with the terms of the license agreement you
- * entered into with the author.
- *
- * THE AUTHOR MAKES NO REPRESENTATIONS OR WARRANTIES ABOUT THE SUITABILITY OF THE
- * SOFTWARE, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
- * IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
- * PURPOSE, OR NON-INFRINGEMENT. THE AUTHOR SHALL NOT BE LIABLE FOR ANY DAMAGES
- * SUFFERED BY LICENSEE AS A RESULT OF USING, MODIFYING OR DISTRIBUTING
- * THIS SOFTWARE OR ITS DERIVATIVES.
- *
- */
-
 package ij.plugin;
 
-import ij.*;
-import ij.process.*;
-import ij.gui.*;
-import java.awt.*;
-import ij.plugin.*;
-import java.lang.*;
-import java.io.*;
+import ij.IJ;
+import ij.ImagePlus;
+import ij.io.FileInfo;
+import ij.io.FileOpener;
+import ij.io.FileSaver;
+import ij.io.OpenDialog;
+import ij.measure.Calibration;
 
+import java.io.File;
+import java.io.IOException;
+
+/** Converts the raw odeiger detector files used by MAUD. */
 public class FromOdeigerToTiff implements PlugIn {
 
-	static char cnumber[] = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'};
+  @Override
+  public void run(String arg) {
+    OpenDialog dialog = new OpenDialog("Choose first image file", arg);
+    if (dialog.getFileName() == null) return;
+    try {
+      convert(new File(dialog.getDirectory(), dialog.getFileName()));
+    } catch (IOException failure) {
+      IJ.error("Convert odeiger images to TIFF", failure.getMessage());
+    }
+  }
 
-	public void run(String arg) {
+  public void convert(File firstFile) throws IOException {
+    File first = firstFile.getAbsoluteFile();
+    if (!first.isFile()) {
+      throw new IOException("Cannot read detector file " + first);
+    }
+    String name = first.getName();
+    int dot = name.lastIndexOf('.');
+    if (dot <= 0) {
+      throw new IOException("The detector file must have an extension: " + first);
+    }
+    String stem = name.substring(0, dot);
+    String suffix = name.substring(dot);
+    int numberStart = stem.length();
+    while (numberStart > 0 && is0to9(stem.charAt(numberStart - 1))) numberStart--;
+    if (numberStart == stem.length()) {
+      convertFrame(first, stem, -2);
+      return;
+    }
 
-		FileDialog fd = new FileDialog(new Frame(), "Choose first image file", FileDialog.LOAD);
-		fd.setVisible(true);
-		if (fd.getFile() != null) {
-			String filename = fd.getDirectory() + fd.getFile();
-//			System.out.println(filename);
-			int dotLocation = filename.lastIndexOf(".");
-			String filename1 = filename.substring(0, dotLocation);
-			String extension = filename.substring(dotLocation, filename.length());
-			int indexLocation = filename1.length() - 1;
-			if (indexLocation > 0) {
-				while (is0to9(filename1.charAt(indexLocation)) && indexLocation > 0) {
-					indexLocation--;
-				}
-				if (indexLocation == filename1.length() - 1) {
-					System.out.println("Converting: " + filename);
-					String open_cmd = "open=[" + filename + "] image=[32-bit Signed] width=1030 height=1065 offset=5120 white little-endian";
-					IJ.run("Raw...", open_cmd);
-					IJ.run("Properties...", "channels=1 slices=1 frames=1 unit=mm pixel_width=0.075 pixel_height=0.075 voxel_depth=0.075");
-					IJ.run("Add...", "value=-2");
-					IJ.saveAs("Tiff", filename1 + ".tif");
-					IJ.run("Close All", "");
-				} else {
-					String numberString = filename1.substring(indexLocation + 1, filename1.length());
-					int firstIndex = Integer.valueOf(numberString).intValue();
-					filename = filename1.substring(0, indexLocation + 1);
-					String fileNameNoExt = filename + Integer.toString(firstIndex);
-					String fileNameNumbered = fileNameNoExt + extension;
-					File f = new File(fileNameNumbered);
-					boolean fileExist = f != null && f.exists();
-					while (fileExist) {
-						System.out.println("Converting: " + fileNameNumbered);
-						String open_cmd = "open=[" + fileNameNumbered + "] image=[32-bit Signed] width=1030 height=1065 offset=5120 white little-endian";
-						IJ.run("Raw...", open_cmd);
-						IJ.run("Properties...", "channels=1 slices=1 frames=1 unit=mm pixel_width=0.075 pixel_height=0.075 voxel_depth=0.075");
-						IJ.run("Add...", "value=-1");
-						IJ.saveAs("Tiff", fileNameNoExt + ".tif");
-						IJ.run("Close All", "");
-						firstIndex++;
-						fileNameNumbered = filename + Integer.toString(firstIndex) + extension;
-//					System.out.println(fileNameNumbered);
-						f = new File(fileNameNumbered);
-						fileExist = f != null && f.exists();
-						dotLocation = fileNameNumbered.lastIndexOf(".");
-						fileNameNoExt = fileNameNumbered.substring(0, dotLocation);
-					}
-				}
-			}
-		}
-		fd.dispose();
+    String prefix = stem.substring(0, numberStart);
+    String digits = stem.substring(numberStart);
+    long frame;
+    try {
+      frame = Long.parseLong(digits);
+    } catch (NumberFormatException failure) {
+      throw new IOException("Invalid frame number in " + first, failure);
+    }
+    int padding = digits.charAt(0) == '0' ? digits.length() : 0;
+    File current = first;
+    while (current.isFile()) {
+      String currentName = current.getName();
+      convertFrame(current, currentName.substring(0, currentName.length() - suffix.length()), -1);
+      if (frame == Long.MAX_VALUE) break;
+      String next = Long.toString(++frame);
+      StringBuilder padded = new StringBuilder(prefix);
+      for (int i = next.length(); i < padding; i++) padded.append('0');
+      current = new File(first.getParentFile(), padded.append(next).append(suffix).toString());
+    }
+  }
 
-	}
+  private void convertFrame(File input, String stem, double offset) throws IOException {
+    File output = new File(input.getParentFile(), stem + ".tif");
+    if (output.getCanonicalFile().equals(input.getCanonicalFile())) {
+      throw new IOException("Output would overwrite detector input " + input);
+    }
+    FileInfo raw = new FileInfo();
+    raw.fileFormat = FileInfo.RAW;
+    raw.fileType = FileInfo.GRAY32_INT;
+    raw.fileName = input.getName();
+    raw.directory = input.getParent() + File.separator;
+    raw.width = 1030;
+    raw.height = 1065;
+    raw.offset = 5120;
+    raw.nImages = 1;
+    raw.intelByteOrder = true;
+    raw.whiteIsZero = true;
 
-	public static boolean is0to9(char achar) {
-		for (int i = 0; i <= 9; i++)
-			if (achar == cnumber[i])
-				return true;
-		return false;
-	}
+    ImagePlus image = new FileOpener(raw).open(false);
+    if (image == null) throw new IOException("Cannot open detector file " + input);
+    try {
+      Calibration cal = image.getCalibration();
+      cal.setUnit("mm");
+      cal.pixelWidth = cal.pixelHeight = cal.pixelDepth = 0.075;
+      image.getProcessor().add(offset);
+      if (!new FileSaver(image).saveAsTiff(output.getPath())) {
+        throw new IOException("Cannot save " + output);
+      }
+    } finally {
+      image.close();
+    }
+  }
 
+  public static boolean is0to9(char value) {
+    return value >= '0' && value <= '9';
+  }
 }

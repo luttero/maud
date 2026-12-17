@@ -14,7 +14,7 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 import java.util.Properties;
 
-public class MultiSpectraFromLinearImage implements PlugInFilter {
+public class MultiSpectraFromLinearImage implements MaudImageFilter {
 	protected ImagePlus imp;
 	Rectangle usableRectangle = null;
 	//  protected double width, height;
@@ -42,12 +42,12 @@ public class MultiSpectraFromLinearImage implements PlugInFilter {
 	}
 
 	public void run(ImageProcessor ip) {
-		(new Thread() {
-			public void run() {
-//		OvalSpectraPlot p = new OvalSpectraPlot(imp, radius);
-				double[][] pixels = getPixels();
-			}
-		}).start();
+		new Thread(() -> runForCommand(ip), "MAUD spectrum integration").start();
+	}
+
+	@Override
+	public void runForCommand(ImageProcessor ip) {
+		getPixels();
 	}
 
 	public double[][] getPixels() {

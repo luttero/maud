@@ -194,7 +194,7 @@ public class DM3_Reader extends ImagePlus implements PlugIn
 		//if (debugLevel>5);
 	
 		if (debugLevel>5) IJ.write("IN:dir = "+directory+", file="+fileName);
-		if ((arg==null) || (arg==""))
+		if (arg == null || arg.isEmpty())
 		{	// Choose a file since none specified
 			OpenDialog od = new OpenDialog("Load DM3 File...", arg);
 			fileName = od.getFileName();
@@ -205,7 +205,7 @@ public class DM3_Reader extends ImagePlus implements PlugIn
 		}
 		else
 		{	// we were sent a filename to open
-			File dest = new File(arg);
+			File dest = new File(arg).getAbsoluteFile();
 			directory = dest.getParent();
 			fileName = dest.getName();
 			if (debugLevel>5) IJ.write("ELSE:dir = "+directory+", file="+fileName);			
@@ -227,7 +227,7 @@ public class DM3_Reader extends ImagePlus implements PlugIn
 		// Show the image if it was selected by the file
 		// chooser, don't if an argument was passed ie
 		// some other ImageJ process called the plugin
-		if (arg.equals("")) show();
+		if (arg == null || arg.isEmpty()) show();
 	}
 
 	public ImagePlus load(String directory, String fileName) /*throws IOException*/ {

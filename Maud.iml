@@ -225,5 +225,6 @@
     <orderEntry type="library" name="colt" level="project" />
     <orderEntry type="library" name="jgl" level="project" />
     <orderEntry type="library" name="xraylib" level="project" />
+    <orderEntry type="library" name="imagej2" level="project" />
   </component>
 </module>

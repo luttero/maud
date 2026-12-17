@@ -205,7 +205,7 @@ public class XRFInstrument extends Instrument {
 		void initparameters() {
 			int i, j;
 
-			InstrumentnameTF.setText(theinstrument.getInstrumentID());
+			InstrumentnameTF.setText(theinstrument.getInstrumentName());
 			intensityTF.setText(theinstrument.getIntensity().getValue());
 			intensityScaleTF.setText(theinstrument.getIntensityFluorescence().getValue());
 			addComponenttolist(intensityTF, theinstrument.getIntensity());
@@ -225,7 +225,7 @@ public class XRFInstrument extends Instrument {
 		public void retrieveParameters() {
 			super.retrieveParameters();
 
-			theinstrument.setInstrumentID(InstrumentnameTF.getText());
+			theinstrument.setInstrumentName(InstrumentnameTF.getText());
 			theinstrument.getIntensity().setValue(intensityTF.getText());
 			theinstrument.setIntensityFluorescence(intensityScaleTF.getText());
 

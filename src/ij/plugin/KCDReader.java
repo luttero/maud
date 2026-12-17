@@ -110,11 +110,11 @@ public class KCDReader implements PlugIn {
 
 
   public void run(final String string) {
-    if (string.equals("about"))
+    if ("about".equals(string))
       showAbout();
     else {
       OpenDialog opendialog
-          = new OpenDialog("Open KCD image", null);
+          = new OpenDialog("Open KCD image", string);
       String string_1_ = opendialog.getDirectory();
       String string_2_ = opendialog.getFileName();
       if (string_2_ != null) {

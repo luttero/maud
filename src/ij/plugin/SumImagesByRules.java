@@ -51,16 +51,16 @@ import static ij.IJ.*;
 public class SumImagesByRules implements PlugIn {
 
   public void run(final String string) {
-    if (string.equals("about"))
+    if ("about".equals(string))
       showAbout();
-    else {
-      (new Thread() {
-        public void run() {
-          AnglesSelectDialog dialog = new AnglesSelectDialog("Sum images for the selected angle", IJ.getInstance());
-          dialog.showDialog();
-        }
-      }).start();
-    }
+    else
+      new Thread(this::runForCommand, "MAUD sum images").start();
+  }
+
+  public void runForCommand() {
+    AnglesSelectDialog dialog = new AnglesSelectDialog(
+        "Sum images for the selected angle", IJ.getInstance());
+    dialog.showDialog();
   }
 
   public String[] items = {"2Theta", "Omega", "Chi", "Phi", "All"};   // todo: removed "all" as not working, need to check

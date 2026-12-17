@@ -166,7 +166,7 @@ public class InstrumentD extends myJFrame {
   void initparameters() {
     int i, j;
 
-    InstrumentnameTF.setText(theinstrument.getInstrumentID());
+    InstrumentnameTF.setText(theinstrument.getInstrumentName());
     intensityTF.setText(theinstrument.getIntensity().getValue());
     addComponenttolist(intensityTF, theinstrument.getIntensity());
 

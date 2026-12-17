@@ -45,7 +45,7 @@ import java.io.*;
 
 public class DataD extends myJFrame {
 
-  public static AreaImage areaImage = null;
+//  public static AreaImage areaImage = null;
 
   DataFileSet thedata;
   int fileselected = -1;
@@ -115,10 +115,10 @@ public class DataD extends myJFrame {
             false, "dataFrame.frameWidth", "dataFrame.frameHeight", 400, 500,
             true, "dataFrame.framePositionX", "dataFrame.framePositionY", 50, 50);
 
-    if (areaImage != null) {
+/*    if (areaImage != null) {
       areaImage.setDataSet(null);
       areaImage.setVisible(false);
-    }
+    }*/
 
     if (parent != null)
       parent.setCursor(new Cursor(Cursor.WAIT_CURSOR));
@@ -1501,11 +1501,12 @@ public class DataD extends myJFrame {
    */
 
   public void showAreaDetector() {
-    if (areaImage == null)
+/*    if (areaImage == null)
       areaImage = new AreaImage();
     else
       areaImage.setVisible(true);
-    areaImage.setDataSet(thedata);
+    areaImage.setDataSet(thedata);*/
+    AreaImage.open(thedata);
   }
 
   /**
@@ -1739,10 +1740,10 @@ public class DataD extends myJFrame {
   }
 
   public void dispose() {
-    if (areaImage != null) {
+/*    if (areaImage != null) {
       areaImage.setDataSet(null);
       areaImage.setVisible(false);
-    }
+    }*/
     thedata.getFilePar().refreshAll(false);
     if (getFrameParent() instanceof DiffractionMainFrame) {
       ((DiffractionMainFrame) getFrameParent()).updateDataFilePlot(false);

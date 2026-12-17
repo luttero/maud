@@ -211,7 +211,7 @@ public class AngleEnergyMapInstrument extends Instrument {
 		void initparameters() {
 			int i, j;
 
-			InstrumentnameTF.setText(theinstrument.getInstrumentID());
+			InstrumentnameTF.setText(theinstrument.getInstrumentName());
 			intensityTF.setText(theinstrument.getIntensity().getValue());
 			addComponenttolist(intensityTF, theinstrument.getIntensity());
       intensityFluoTF.setText(theinstrument.getIntensityFluorescence().getValue());
@@ -232,7 +232,7 @@ public class AngleEnergyMapInstrument extends Instrument {
 		public void retrieveParameters() {
 			super.retrieveParameters();
 
-			theinstrument.setInstrumentID(InstrumentnameTF.getText());
+			theinstrument.setInstrumentName(InstrumentnameTF.getText());
 			theinstrument.getIntensity().setValue(intensityTF.getText());
 			theinstrument.getIntensityFluorescence().setValue(intensityFluoTF.getText());
 

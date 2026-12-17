@@ -20,8 +20,12 @@
 
 package com.radiographema;
 
-import it.unitn.ing.rista.util.*;
-import it.unitn.ing.rista.awt.*;
+import it.unitn.ing.rista.util.Constants;
+import it.unitn.ing.rista.util.MaudPreferences;
+import it.unitn.ing.rista.util.batchProcess;
+import it.unitn.ing.rista.awt.principalJFrame;
+import it.unitn.ing.rista.awt.ReflectivityMainFrame;
+import it.unitn.ing.rista.awt.DiffractionMainFrame;
 
 //import com.apple.eawt.*;
 
@@ -110,7 +114,7 @@ public class Maud {
 
   public static void main(String args[]) {
 
-	  MaudPreferences.loadPreferences();
+    MaudPreferences.loadPreferences();
     Constants.textonly = false;
     boolean reflectivity = false;
     boolean maudette = false;  // now we go
@@ -166,10 +170,14 @@ public class Maud {
     }
   }
 
+//  static { net.imagej.patcher.LegacyInjector.preinit(); }
+
   public static void initInteractive() {
     preSwingInitialization();
     programInitialization();
     postSwingInitialization();
+
+//    net.imagej.patcher.LegacyInjector.preinit(); // for ImageJ version 1 injection
 
   }
 

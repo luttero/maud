@@ -7,7 +7,7 @@ import ij.gui.*;
 import java.awt.event.*;
 
 /** Implements the "Plot Profile" command. */
-public class SpectraProfiler implements PlugInFilter {
+public class SpectraProfiler implements MaudImageFilter {
 
   ImagePlus imp;
 

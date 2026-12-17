@@ -72,18 +72,16 @@ public class MultiSpectraImage2D extends MultiSpectraGeneration {
   }
 
   public void run(ImageProcessor ip) {
-//    checkExistingRoi();
-    (new Thread() {
-      public void run() {
-        double radius = MaudPreferences.getDouble("image2D.DetectorDistance", 2000.0);
-        LaueCircleStepRoi roi = new LaueCircleStepRoi(imp, radius);
-//        roi.setUsableRectangle(usableRectangle);
-        imp.setRoi(roi);
-        if (getParameters((LaueCircleStepRoi) imp.getRoi()))
-//		OvalSpectraPlot p = new OvalSpectraPlot(imp, radius);
-          new SpectraProfilePlot(imp, false).createWindow(imp);
-      }
-    }).start();
+    new Thread(() -> runForCommand(ip), "MAUD spectrum integration").start();
+  }
+
+  @Override
+  public void runForCommand(ImageProcessor ip) {
+    double radius = MaudPreferences.getDouble("image2D.DetectorDistance", 2000.0);
+    LaueCircleStepRoi roi = new LaueCircleStepRoi(imp, radius);
+    imp.setRoi(roi);
+    if (getParameters((LaueCircleStepRoi) imp.getRoi()))
+      new SpectraProfilePlot(imp, false).createWindow(imp);
   }
 
   boolean getParameters(LaueCircleStepRoi roi) {

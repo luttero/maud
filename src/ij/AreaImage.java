@@ -3,30 +3,25 @@ package ij;
 //import ij.gui.MessageDialog;
 import it.unitn.ing.rista.diffr.DataFileSet;
 
-public class AreaImage extends ImageJ {
+public final class AreaImage {
 
-  static DataFileSet data = null;
+  private static volatile DataFileSet data;
 
-  public AreaImage() {
-    super(EMBEDDED);
-    setTitle("Area Image");
-	  this.exitWhenQuitting(false);
+  private AreaImage() {}
+
+  private static final class Imaging {
+    static final net.imagej.ImageJ INSTANCE = new net.imagej.ImageJ();
   }
 
-  public void setDataSet(DataFileSet adata) {
-    data = adata;
+  public static void open(DataFileSet dataset) {
+    data = dataset;
+    net.imagej.ImageJ imageJ = Imaging.INSTANCE;
+    imageJ.ui().showUI();
+    System.out.println("ImageJ2 version: " + imageJ.getVersion());
   }
 
   public static DataFileSet getData() {
     return data;
   }
-
-	public void quit() {
-		Prefs.savePreferences();
-		if (!WindowManager.closeAllWindows())
-			return;
-		setVisible(false);
-		data = null;
-	}
 
 }

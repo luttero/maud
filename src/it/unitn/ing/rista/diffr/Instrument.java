@@ -47,6 +47,7 @@ import it.unitn.ing.rista.io.cif.CIFItem;
 public class Instrument extends XRDcat {
   protected static final String[] diclistc = new String[] {
       "_diffrn_measurement_device_type",
+      "_diffrn_measurement_device_name",
       "_pd_proc_intensity_incident",
       "_maud_optional_intensity_factor",
 
@@ -58,6 +59,7 @@ public class Instrument extends XRDcat {
   };
   protected static final String[] diclistcrm = new String[] {
     "_diffrn_measurement_device_type",
+      "_diffrn_measurement_device_name",
       "Intensity primary (scale factor)",
 		  "Intensity secondary (fluorescence)",
     "2-theta or d-spacing offset (don't used), replaced by Angular Calibration",
@@ -97,7 +99,7 @@ public class Instrument extends XRDcat {
   }
 
   public void initConstant() {
-    Nstring = 1;
+    Nstring = 2;
     Nstringloop = 0;
     Nparameter = 2;
     Nparameterloop = 1;
@@ -116,6 +118,7 @@ public class Instrument extends XRDcat {
     super.initParameters();
 
     stringField[0] = toXRDcatString(); // to avoid the notifyInstrumentLabelChanged
+    stringField[1] = "Instrument name";
 	  setIntensity("1.0");
     setIntensityFluorescence("1.0");
     setGeometry("Bragg-Brentano");
@@ -196,6 +199,16 @@ public class Instrument extends XRDcat {
     super.setLabel(astring);
     if (stringField != null) {
       setString(0, astring);
+    }
+  }
+
+  public String getInstrumentName() {
+    return getString(1);
+  }
+
+  public void setInstrumentName(String astring) {
+    if (stringField != null) {
+      setString(1, astring);
     }
   }
 
